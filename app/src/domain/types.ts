@@ -118,6 +118,8 @@ export type SourceKind = 'proverbe' | 'maxime' | 'poesie' | 'coran' | 'hadith';
 
 export interface Proverb {
   ar: string;
+  /** Mot-clé affiché dans le calendrier quand le proverbe est trop long pour la case. */
+  motCle?: string;
   /** Traduction mot à mot / littérale. */
   literal: string;
   /** Sens et usage. */

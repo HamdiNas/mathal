@@ -648,6 +648,7 @@ export const week3: DayContent[] = [
     title: 'La santé est une couronne',
     proverb: {
       ar: 'الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الْأَصِحَّاءِ',
+      motCle: 'تَاجٌ',
       literal: 'La santé (est) une couronne sur les têtes des bien-portants.',
       meaning:
         'Les gens en bonne santé portent un bien précieux sans même le voir ; seuls les malades en mesurent la valeur. La version complète le dit : … لَا يَرَاهُ إِلَّا الْمَرْضَى « … que seuls les malades voient ».',

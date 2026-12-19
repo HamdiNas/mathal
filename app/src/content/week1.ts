@@ -321,6 +321,7 @@ export const week1: DayContent[] = [
     title: "L'œil voit, la main est courte",
     proverb: {
       ar: 'الْعَيْنُ بَصِيرَةٌ وَالْيَدُ قَصِيرَةٌ',
+      motCle: 'الْعَيْنُ وَالْيَدُ',
       literal: "L'œil (est) clairvoyant et la main (est) courte.",
       meaning:
         "« Je vois bien ce qu'il faudrait faire, mais je n'en ai pas les moyens. » Se dit quand on est conscient d'une situation sans pouvoir agir, souvent faute d'argent.",

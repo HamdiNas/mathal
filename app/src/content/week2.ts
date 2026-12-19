@@ -259,6 +259,7 @@ export const week2: DayContent[] = [
     title: "Apprendre jeune, c'est graver dans la pierre",
     proverb: {
       ar: 'الْعِلْمُ فِي الصِّغَرِ كَالنَّقْشِ عَلَى الْحَجَرِ',
+      motCle: 'كَالنَّقْشِ',
       literal: 'La science dans le jeune âge (est) comme la gravure sur la pierre.',
       meaning:
         "Ce que l'on apprend enfant reste gravé pour toujours, comme une inscription dans la pierre. On le cite pour encourager à instruire les enfants tôt, ou à apprendre dès le plus jeune âge.",

@@ -578,6 +578,7 @@ export const week4: DayContent[] = [
     title: 'Halîma est revenue à sa vieille habitude',
     proverb: {
       ar: 'عَادَتْ حَلِيمَةُ لِعَادَتِهَا الْقَدِيمَةِ',
+      motCle: 'حَلِيمَةُ',
       literal: 'Est revenue Halîma à son habitude ancienne.',
       meaning:
         'Se dit de quelqu\'un qui, après avoir fait mine de changer, retombe dans ses travers ou ses vieilles manies.',

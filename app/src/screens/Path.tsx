@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { allDays, dayByNumber } from '../content';
 import { dateOfDay, dayStatus, daysBetween, localDate, type DayStatus } from '../domain/progress';
+import { stripHarakat } from '../domain/arabic';
+import type { DayContent } from '../domain/types';
 import { ArrowLeft, ArrowRight, Lock, Stamp } from '../components/Icons';
 import { IconButton } from '../components/Button';
 import { useStore } from '../store';
@@ -13,6 +15,9 @@ const LABEL: Record<DayStatus, string> = {
   ouvert: 'Ouvert',
   'a-venir': 'À venir',
 };
+
+/** Texte arabe de la case : le proverbe, son mot-clé s'il est long, ou « révision » pour un bilan. */
+const cellText = (d: DayContent) => (d.kind === 'lecon' ? d.proverb.motCle ?? d.proverb.ar : 'مُرَاجَعَةٌ');
 
 const WEEKDAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
 
@@ -87,11 +92,17 @@ export function Path({ go }: { go: Go }) {
               title={st === 'fait' ? `${kind} faite — ${content.title}` : `${kind} — ${LABEL[st]}`}
               aria-label={`${date} — ${kind}, ${LABEL[st].toLowerCase()}`}
             >
-              <span className="cal-num">{date}</span>
-              <span className="cal-mark">
+              <span className="cal-top">
+                <span className="cal-num">{date}</span>
                 {st === 'fait' && <Stamp className="stamp" />}
-                {st === 'a-venir' && <Lock width={15} height={15} />}
               </span>
+              {st === 'a-venir' ? (
+                <span className="cal-mark"><Lock width={15} height={15} /></span>
+              ) : (
+                <bdi className="cal-ar" dir="rtl" lang="ar">
+                  {progress.settings.harakat ? cellText(content) : stripHarakat(cellText(content))}
+                </bdi>
+              )}
             </button>
           );
         })}
