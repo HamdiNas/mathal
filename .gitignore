@@ -1,0 +1,8 @@
+# Dépendances et fichiers générés
+node_modules/
+app/dist/
+app/release/
+# Réglages locaux de l'éditeur
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
