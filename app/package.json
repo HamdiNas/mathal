@@ -11,7 +11,8 @@
     "check": "tsc --noEmit && node scripts/check-content.ts",
     "desktop": "npm run build && electron .",
     "desktop:dev": "electron . --dev",
-    "dist": "npm run check && vite build && electron-builder --win nsis"
+    "dist": "npm run check && vite build && electron-builder --win nsis",
+    "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

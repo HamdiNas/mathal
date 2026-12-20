@@ -10,12 +10,22 @@ export const isStandalone =
   (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) ||
   (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-/** Hors connexion : met l'application en cache (version web servie en HTTPS uniquement). */
+/** Cache hors connexion : version web compilée, servie en HTTPS (ou localhost), hors Electron. */
+export const offlineSupported =
+  import.meta.env.PROD && !isDesktopApp && location.protocol !== 'file:' && window.isSecureContext && 'serviceWorker' in navigator;
+
 export function registerOfflineCache() {
-  if (isDesktopApp || !('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  if (!offlineSupported) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   });
+}
+
+/** Vrai quand l'app entière est en cache et s'ouvre sans connexion. */
+export async function offlineReady(): Promise<boolean> {
+  if (!offlineSupported) return false;
+  await navigator.serviceWorker.ready;
+  return !!navigator.serviceWorker.controller && (await caches.keys()).some((k) => k.startsWith('mathal-'));
 }
 
 /** Écran tactile : un toucher hors d'une définition de terme la referme (Safari iOS ne retire pas toujours le focus). */

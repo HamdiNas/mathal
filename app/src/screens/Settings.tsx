@@ -1,5 +1,5 @@
 import { defaultProgress, type ArSize, type KeyboardMode, type UnlockMode } from '../domain/progress';
-import { isTouch } from '../platform';
+import { isTouch, offlineReady, offlineSupported } from '../platform';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
 import { desktop } from '../desktop';
@@ -11,6 +11,15 @@ export function Settings() {
   const [autoStart, setAutoStart] = useState<boolean | null>(null);
   useEffect(() => {
     desktop?.getAutoStart().then(setAutoStart);
+  }, []);
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    offlineReady().then((ok) => alive && setOffline(ok));
+    navigator.serviceWorker?.addEventListener('controllerchange', () => offlineReady().then((ok) => alive && setOffline(ok)));
+    return () => {
+      alive = false;
+    };
   }, []);
   const set = (patch: Partial<typeof s>) => update((p) => ({ ...p, settings: { ...p.settings, ...patch } }));
 
@@ -31,6 +40,18 @@ export function Settings() {
             />
             Ouvrir l'application au démarrage de Windows
           </label>
+        </section>
+      )}
+
+      {offlineSupported && (
+        <section className="setting">
+          <h3>Hors connexion</h3>
+          <p className="muted">
+            {offline
+              ? "L'application est enregistrée sur cet appareil : elle s'ouvre sans connexion. Ta progression reste sur cet appareil."
+              : "Enregistrement de l'application sur cet appareil… Reste connecté quelques secondes."}
+          </p>
+          <p className={`offline-state ${offline ? 'on' : ''}`}>{offline ? 'Disponible hors connexion' : 'En préparation'}</p>
         </section>
       )}
 

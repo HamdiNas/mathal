@@ -1,4 +1,6 @@
 import { defineConfig } from 'vite';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 
@@ -25,9 +27,25 @@ const csp = (): Plugin => ({
     html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
 });
 
+// Cache hors connexion : sw.js listant tous les fichiers de la version compilée.
+const offline = (): Plugin => ({
+  name: 'offline',
+  apply: 'build',
+  generateBundle(_, bundle) {
+    const files = [...Object.keys(bundle), ...readdirSync('public')].filter((f) => !f.endsWith('.map') && f !== 'sw.js');
+    const urls = [...new Set(['./', './index.html', ...files.map((f) => './' + f)])];
+    const template = readFileSync('scripts/sw.template.js', 'utf8');
+    const version = createHash('sha256').update(template + urls.join('\n')).digest('hex').slice(0, 12);
+    const source = template
+      .replace('__VERSION__', version)
+      .replace('__PRECACHE__', JSON.stringify(urls, null, 2));
+    this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+  },
+});
+
 // base './' : les fichiers doivent se charger en file:// dans Electron
 export default defineConfig({
   base: './',
-  plugins: [react(), csp()],
+  plugins: [react(), csp(), offline()],
   server: { port: 5173, strictPort: true },
 });
