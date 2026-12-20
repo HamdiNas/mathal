@@ -44,7 +44,7 @@ export function Notebook() {
       >
         {tab === 'mots' && (
           <>
-            <input className="search" placeholder="Chercher un mot (français, arabe ou racine)…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="search" placeholder="Chercher : français, arabe, racine…" value={q} onChange={(e) => setQ(e.target.value)} />
             {words.length === 0 && <p className="muted">Les mots apparaîtront ici après chaque leçon terminée.</p>}
             <table className="vocab-table">
               <tbody>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 export interface TabItem {
   label: string;
@@ -22,9 +22,15 @@ export function FolderTabs({
   onChange: (i: number) => void;
   children: ReactNode;
 }) {
+  const bar = useRef<HTMLDivElement>(null);
+  // Sur petit écran les onglets défilent : on garde l'onglet actif visible.
+  useEffect(() => {
+    const el = bar.current?.children[active] as HTMLElement | undefined;
+    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [active]);
   return (
     <div className="folder">
-      <div className="folder-tabs" role="tablist">
+      <div className="folder-tabs" role="tablist" ref={bar}>
         {items.map((t, i) => (
           <button
             key={t.label}

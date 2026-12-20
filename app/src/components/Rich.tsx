@@ -6,7 +6,7 @@ import type { GlossaryTerm } from '../domain/types';
 /** Terme de grammaire souligné en pointillé ; sa définition s'affiche au survol ou au focus. */
 export function Term({ term, children }: { term: GlossaryTerm; children: ReactNode }) {
   return (
-    <span className="term" tabIndex={0}>
+    <span className="term" tabIndex={0} onClick={(e) => e.currentTarget.focus()}>
       {children}
       <span className="term-tip" role="tooltip">
         <span className="term-tip-head">

@@ -1,4 +1,6 @@
 import { useRef, type RefObject } from 'react';
+import { isTouch } from '../platform';
+import { useStore } from '../store';
 
 // Disposition du clavier arabe standard de Windows : l'apprendre ici aide à taper ensuite sur un vrai clavier.
 const ROWS = [
@@ -31,8 +33,16 @@ export function ArabicInput({
   disabled?: boolean;
 }) {
   const ref = useRef<HTMLInputElement>(null);
+  const { progress, update } = useStore();
+  // Sur téléphone, le clavier de l'app remplace celui du système (qui gère mal les voyelles) :
+  // le champ est alors en lecture seule et l'écriture se fait toujours à la fin.
+  const systemKeyboard = isTouch && progress.settings.keyboard === 'systeme';
+  const appOnly = isTouch && !systemKeyboard;
+  const toggleKeyboard = () =>
+    update((p) => ({ ...p, settings: { ...p.settings, keyboard: systemKeyboard ? 'app' : 'systeme' } }));
 
   const insert = (txt: string) => {
+    if (appOnly) return onChange(value + txt);
     const el = ref.current;
     const start = el?.selectionStart ?? value.length;
     const end = el?.selectionEnd ?? value.length;
@@ -45,6 +55,7 @@ export function ArabicInput({
   };
 
   const backspace = () => {
+    if (appOnly) return onChange(Array.from(value).slice(0, -1).join(''));
     const el = ref.current;
     const start = el?.selectionStart ?? value.length;
     const end = el?.selectionEnd ?? value.length;
@@ -73,10 +84,17 @@ export function ArabicInput({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
         placeholder="اُكْتُبْ هُنَا"
+        readOnly={appOnly}
+        inputMode={appOnly ? 'none' : 'text'}
         autoComplete="off"
         spellCheck={false}
       />
-      {!disabled && (
+      {!disabled && isTouch && (
+        <button type="button" className="kbd-switch" onClick={toggleKeyboard}>
+          {systemKeyboard ? 'Utiliser le clavier de l\'app (avec les voyelles)' : 'Utiliser le clavier du téléphone'}
+        </button>
+      )}
+      {!disabled && !systemKeyboard && (
         <div className="kbd" dir="ltr">
           {ROWS.map((row, i) => (
             <div key={i} className="kbd-row">

@@ -1,4 +1,5 @@
-import { defaultProgress, type ArSize, type UnlockMode } from '../domain/progress';
+import { defaultProgress, type ArSize, type KeyboardMode, type UnlockMode } from '../domain/progress';
+import { isTouch } from '../platform';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
 import { desktop } from '../desktop';
@@ -52,6 +53,20 @@ export function Settings() {
           ))}
         </div>
       </section>
+
+      {isTouch && (
+        <section className="setting">
+          <h3>Clavier des exercices à taper</h3>
+          <p className="muted">Le clavier de l'app donne accès directement aux voyelles. Celui du téléphone demande d'avoir ajouté le clavier arabe dans les réglages de l'iPhone.</p>
+          <div className="segmented">
+            {(['app', 'systeme'] as KeyboardMode[]).map((v) => (
+              <button key={v} className={s.keyboard === v ? 'active' : ''} onClick={() => set({ keyboard: v })}>
+                {{ app: "Clavier de l'app", systeme: 'Clavier du téléphone' }[v]}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="setting">
         <h3>Déblocage des leçons</h3>

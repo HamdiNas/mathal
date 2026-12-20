@@ -8,21 +8,19 @@ import { ReviewView } from './screens/ReviewView';
 import { Notebook } from './screens/Notebook';
 import { Settings } from './screens/Settings';
 import { IconButton } from './components/Button';
-import { Flame, Gear } from './components/Icons';
+import { BookIcon, CalendarIcon, Flame, Gear, HomeIcon } from './components/Icons';
+import { isDesktopApp, isStandalone, isTouch } from './platform';
 import { streak } from './domain/progress';
 import { useStore } from './store';
 
 export type View = { name: 'home' } | { name: 'path' } | { name: 'notebook' } | { name: 'settings' } | { name: 'day'; day: number };
 export type Go = (v: View) => void;
 
-const LINKS: { view: View; label: string }[] = [
-  { view: { name: 'home' }, label: "Aujourd'hui" },
-  { view: { name: 'path' }, label: 'Calendrier' },
-  { view: { name: 'notebook' }, label: 'Carnet' },
+const LINKS: { view: View; label: string; Icon: typeof HomeIcon }[] = [
+  { view: { name: 'home' }, label: "Aujourd'hui", Icon: HomeIcon },
+  { view: { name: 'path' }, label: 'Calendrier', Icon: CalendarIcon },
+  { view: { name: 'notebook' }, label: 'Carnet', Icon: BookIcon },
 ];
-
-/** Dans Electron, la barre de navigation sert aussi de barre de titre (fenêtre sans cadre). */
-const isDesktop = navigator.userAgent.includes('Electron');
 
 export function App() {
   const { progress } = useStore();
@@ -51,9 +49,13 @@ export function App() {
   else page = <Home go={go} />;
 
   const activeName = view.name === 'day' ? 'home' : view.name;
+  const inSession = view.name === 'day';
+  const shell = ['app', `ar-${progress.settings.arSize}`, isDesktopApp && 'is-desktop', isTouch && 'is-touch', isStandalone && 'is-standalone', inSession && 'in-session']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={`app ar-${progress.settings.arSize} ${isDesktop ? 'is-desktop' : ''}`}>
+    <div className={shell}>
       <header className="topbar">
         <button className="logo" aria-label="Mathal — accueil" onClick={() => go({ name: 'home' })}>
           <span className="logo-ar" lang="ar">مَثَل</span>
@@ -75,6 +77,15 @@ export function App() {
         </div>
       </header>
       <main className="main">{page}</main>
+      {/* Sur téléphone : barre d'onglets en bas, masquée pendant une séance. */}
+      <nav className="tabbar" aria-label="Navigation">
+        {LINKS.map(({ view: v, label, Icon }) => (
+          <button key={label} className={activeName === v.name ? 'active' : ''} onClick={() => go(v)}>
+            <Icon width={23} height={23} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

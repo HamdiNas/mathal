@@ -353,6 +353,7 @@ p { margin: 0.4rem 0; }
 .catchup-day { font-weight: 500; width: 4rem; }
 .catchup-ar { flex: 1; font-family: var(--font-ar); font-size: calc(1.1rem * var(--ar-scale)); color: var(--ink-2); }
 .catchup-go { font-size: 0.85rem; }
+.catchup-title { font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-align: left !important; }
 .stats { margin-top: 1.6rem; }
 .stat-of { font-size: 0.55em; color: var(--faint); }
 
@@ -472,4 +473,179 @@ p { margin: 0.4rem 0; }
   .key { min-width: 26px; font-size: 1rem; }
   .key.space { min-width: 120px; }
   .lexicon-row { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* ═════════════════════════ Téléphone (iPhone) ═════════════════════════ */
+html { -webkit-text-size-adjust: 100%; }
+.app { height: 100%; height: 100dvh; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabbar, .agenda { display: none; }
+.kbd-switch {
+  display: block; margin: 0.6rem auto 0; padding: 0.4rem 0.6rem; background: none; border: 0; cursor: pointer;
+  color: var(--muted); font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  body { font-size: 16px; }
+
+  /* Coquille : en-tête compact sous l'encoche, onglets en bas au-dessus de la barre d'accueil */
+  .topbar {
+    grid-template-columns: 1fr auto; height: calc(52px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+  }
+  .topnav { display: none; }
+  .main {
+    padding: 1.25rem max(1rem, env(safe-area-inset-right)) 2rem max(1rem, env(safe-area-inset-left));
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(3, 1fr); flex-shrink: 0; background: var(--canvas); border-top: 1px solid var(--line);
+    padding: 6px max(0.5rem, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+    -webkit-user-select: none; user-select: none;
+  }
+  .tabbar button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; background: none; border: 0;
+    color: var(--faint); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.01em; cursor: pointer;
+  }
+  .tabbar button.active { color: var(--ink); }
+  .in-session .tabbar { display: none; }
+  .in-session .main { padding-bottom: 0; }
+
+  /* Titres et accueil */
+  .page-title, .hero-title { font-size: 1.75rem; }
+  .lead { font-size: 1rem; }
+  .hero-card { padding: 1.15rem 1.1rem 1.1rem; margin-top: 1rem; }
+  .hero-proverb { font-size: calc(2rem * var(--ar-scale)); padding: 1.3rem 0 1.2rem; line-height: 1.75; }
+  .hero-foot { gap: 0.8rem; }
+  .hero-foot .muted { font-size: 0.85rem; }
+  .stats { gap: 0.45rem; }
+  .stat { padding: 0.75rem 0.8rem; }
+  .stat-value { font-size: 1.35rem; }
+  .stat-label { font-size: 0.75rem; line-height: 1.3; }
+  .catchup-row { flex-wrap: wrap; gap: 0.1rem 0.75rem; padding: 0.7rem 0.95rem; }
+  .catchup-date { width: auto; font-size: 0.8rem; }
+  .catchup-day { width: auto; font-size: 0.9rem; }
+  .catchup-go { display: none; }
+  .catchup-ar { flex-basis: 100%; text-align: right; }
+
+  /* Séance : barre Précédent / Suivant fixée en bas */
+  .lesson-top { margin-bottom: 0.8rem; }
+  .lesson-top .eyebrow { font-size: 0.75rem; }
+  .lesson-nav {
+    position: sticky; bottom: 0; z-index: 5; background: var(--canvas); border-top: 1px solid var(--line);
+    margin: 1rem calc(-1 * max(1rem, env(safe-area-inset-left))) 0;
+    padding: 0.7rem max(1rem, env(safe-area-inset-right)) calc(0.7rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  }
+  /* La page de séance occupe toute la hauteur : la barre reste en bas même si le contenu est court. */
+  .in-session .main { display: flex; flex-direction: column; }
+  .in-session .page { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; }
+  .in-session .lesson-nav { margin-top: auto; }
+  .in-session .page > button { align-self: flex-start; }
+  .in-session .folder { margin-bottom: 1rem; }
+  .review .row { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+
+  /* Onglets intercalaires : bande qui défile, alignée sur le panneau */
+  .folder-tabs { margin: 0 calc(-1 * max(1rem, env(safe-area-inset-left))); padding: 0 max(1rem, env(safe-area-inset-left)); }
+  .folder:has(.folder-tab:first-child.active) .folder-tabs { padding-left: max(1rem, env(safe-area-inset-left)); }
+  .folder-tab { padding: 0.6rem 0.85rem 0.55rem; font-size: 0.86rem; -webkit-user-select: none; user-select: none; }
+  .folder-panel { padding: 1.15rem 1rem 1.3rem; border-radius: 20px; min-height: 0; }
+  .folder-panel.first-active { border-top-left-radius: 0; }
+
+  /* Proverbe, mot à mot, vocabulaire */
+  .proverb-stage { padding: 0.8rem 0 1.3rem; }
+  .proverb-ar { font-size: calc(2.1rem * var(--ar-scale)); line-height: 1.75; }
+  .proverb-ar.small { font-size: calc(1.6rem * var(--ar-scale)); }
+  .reveal-main { font-size: 1.12rem; }
+  input, textarea, .attempt, .search { font-size: 16px; } /* évite le zoom automatique d'iOS */
+  .gloss { gap: 0.4rem; margin: 1rem 0; }
+  .gloss-word { min-width: 0; padding: 0.45rem 0.8rem 0.55rem; }
+  .gloss-ar { font-size: calc(1.55rem * var(--ar-scale)); }
+  .token-detail { flex-direction: column-reverse; align-items: stretch; gap: 0.3rem; }
+  .token-ar { font-size: calc(1.8rem * var(--ar-scale)); }
+  .word-head { gap: 0.6rem; }
+  .word-ar { font-size: calc(1.7rem * var(--ar-scale)); }
+
+  /* Règle */
+  .rule-title { font-size: 1.35rem; }
+  .title-ar { display: block; margin: 0.2rem 0 0; }
+  .rule-intro, .summary { padding: 0.75rem 0.9rem; }
+  .examples li { flex-wrap: wrap; gap: 0.1rem 0.8rem; padding: 0.5rem 0.8rem; }
+  .example-ar { font-size: calc(1.3rem * var(--ar-scale)); }
+  .rule-table { font-size: 0.85rem; }
+  .rule-table th, .rule-table td { padding: 0.45rem 0.5rem; white-space: nowrap; }
+
+  /* Exercices */
+  .quiz-prompt { font-size: 1.08rem; }
+  .choice { min-height: 52px; padding: 0.7rem 0.9rem; -webkit-user-select: none; user-select: none; }
+  .choice:active:not(:disabled) { background: var(--surface-hover); }
+  .result-score { font-size: 2.8rem; }
+  .skill-bar { grid-template-columns: 92px 1fr 36px; }
+  .review .quiz, .review .result { padding: 1.15rem 1rem; }
+  .takeaway { padding: 1rem 1.1rem; font-size: 1rem; }
+  .typing-actions { flex-wrap: wrap; }
+
+  /* Clavier arabe : toutes les touches tiennent sur la largeur */
+  .ar-field { font-size: calc(1.6rem * var(--ar-scale)); padding: 0.2rem 0.8rem; }
+  .ar-field[readonly] { caret-color: transparent; }
+  .kbd { gap: 5px; margin-top: 0.7rem; align-items: stretch; -webkit-user-select: none; user-select: none; }
+  .kbd-row { gap: 3px; justify-content: center; }
+  .key { flex: 1 1 0; min-width: 0; max-width: 40px; height: 44px; padding: 0; font-size: 1.12rem; border-radius: 7px; }
+  .key.mark { font-size: 1.25rem; }
+  .key.wide { flex: 0 0 auto; max-width: none; min-width: 96px; padding: 0 0.9rem; }
+  .key.space { flex: 1 1 auto; max-width: none; min-width: 0; }
+
+  /* Calendrier : cases carrées (date + tampon ou cadenas), proverbes listés dessous */
+  .month-bar { margin-top: 1.1rem; }
+  .month-grid { gap: 4px; }
+  .month-weekday { font-size: 0.68rem; text-align: center; padding: 0; }
+  .cal-cell { min-height: 0; aspect-ratio: 1 / 1.1; padding: 5px 6px; border-radius: 11px; }
+  .cal-num { font-size: 1rem; }
+  .cal-cell.is-outside .cal-num { font-size: 0.9rem; }
+  .cal-cell.is-blank { aspect-ratio: auto; }
+  .cal-ar { display: none; }
+  .cal-cell .stamp { position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; margin: 0; }
+  .cal-mark svg { width: 12px; height: 12px; }
+  .cal-cell.is-today:not(.st-aujourdhui) .cal-num { text-underline-offset: 3px; }
+  .legend { flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .agenda { display: flex; flex-direction: column; gap: 0.35rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .agenda-row {
+    width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; border: 0; cursor: pointer;
+    background: var(--panel); border-radius: var(--r-md); padding: 0.6rem 0.9rem; text-align: left; color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .agenda-row.st-fait { box-shadow: inset 0 0 0 1.5px var(--ok); }
+  .agenda-row.st-a-rattraper { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .agenda-row.st-aujourdhui { background: var(--ink); color: #fff; box-shadow: none; }
+  .agenda-date { font-size: 0.78rem; color: var(--muted); width: 4.7rem; line-height: 1.3; }
+  .agenda-row.st-aujourdhui .agenda-date { color: #b9b7b0; }
+  .agenda-ar { font-family: var(--font-ar); font-size: calc(1.05rem * var(--ar-scale)); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agenda-state { display: flex; justify-content: flex-end; min-width: 1.8rem; font-size: 0.75rem; }
+  .agenda-state .stamp { margin: 0; }
+
+  /* Carnet et réglages */
+  .vocab-table td:nth-child(3) { display: none; }
+  .vt-ar { width: auto; }
+  .setting { padding: 0.3rem 1rem 1rem; }
+  .segmented { display: flex; flex-wrap: wrap; border-radius: 18px; }
+  .segmented button { flex: 1 1 auto; padding: 0.5rem 0.8rem; }
+  .toggle input { width: 20px; height: 20px; }
+
+  /* Lexique : la définition s'ouvre en panneau au-dessus du bas de l'écran (un toucher l'ouvre, un autre la ferme) */
+  .term-tip {
+    position: fixed; top: auto; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+    bottom: calc(env(safe-area-inset-bottom) + 84px); width: auto; transform: translateY(6px); z-index: 50;
+    padding: 0.9rem 1rem; border-radius: 16px; font-size: 0.92rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .term:hover .term-tip, .term:focus .term-tip { transform: none; }
+}
+
+/* Écrans tactiles : pas d'effet de survol « collé » après un toucher */
+@media (hover: none) {
+  .choice:hover:not(:disabled) { background: var(--surface); }
+  .gloss-word:not(.sel):hover { background: var(--surface); }
+  .key:hover { background: var(--surface); }
+  .key:active { background: var(--line); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--line); }
 }

@@ -2,6 +2,8 @@
 
 export type UnlockMode = 'quotidien' | 'libre';
 export type ArSize = 'm' | 'l' | 'xl';
+/** Sur écran tactile : clavier arabe de l'app (avec les voyelles) ou clavier du téléphone. */
+export type KeyboardMode = 'app' | 'systeme';
 
 export interface DayResult {
   /** Date de réalisation (AAAA-MM-JJ, heure locale). */
@@ -15,6 +17,7 @@ export interface Settings {
   harakat: boolean;
   arSize: ArSize;
   unlock: UnlockMode;
+  keyboard: KeyboardMode;
 }
 
 export interface Progress {
@@ -42,7 +45,7 @@ export const defaultProgress = (): Progress => ({
   version: 1,
   startDate: localDate(),
   completed: {},
-  settings: { harakat: true, arSize: 'l', unlock: 'quotidien' },
+  settings: { harakat: true, arSize: 'l', unlock: 'quotidien', keyboard: 'app' },
 });
 
 export function loadProgress(): Progress {

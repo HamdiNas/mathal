@@ -17,6 +17,7 @@ export function RuleSections({ sections }: { sections: RuleSection[] }) {
             </p>
           ))}
           {s.table && (
+            <div className="table-scroll">
             <table className="rule-table">
               <thead>
                 <tr>
@@ -39,6 +40,7 @@ export function RuleSections({ sections }: { sections: RuleSection[] }) {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
           {s.examples && (
             <ul className="examples">

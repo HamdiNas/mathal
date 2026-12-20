@@ -8,6 +8,10 @@ import '@fontsource/noto-naskh-arabic/arabic-600.css';
 import './styles.css';
 import { App } from './App';
 import { StoreProvider } from './store';
+import { closeTipsOnOutsideTap, registerOfflineCache } from './platform';
+
+registerOfflineCache();
+closeTipsOnOutsideTap();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

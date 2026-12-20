@@ -11,6 +11,8 @@ const CSP = [
   "font-src 'self' data:",
   "img-src 'self' data:",
   "connect-src 'none'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

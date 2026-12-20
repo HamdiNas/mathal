@@ -94,7 +94,7 @@ export function Home({ go }: { go: Go }) {
                     {c.kind === 'lecon' ? (
                       <bdi className="catchup-ar" dir="rtl" lang="ar">{c.proverb.ar}</bdi>
                     ) : (
-                      <span className="catchup-ar">{c.title}</span>
+                      <span className="catchup-ar catchup-title">{c.title}</span>
                     )}
                     <span className="catchup-go">Rattraper</span>
                   </button>

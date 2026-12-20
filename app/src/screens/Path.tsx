@@ -40,6 +40,15 @@ export function Path({ go }: { go: Go }) {
   const daysInMonth = new Date(year, m + 1, 0).getDate();
   const offset = (new Date(year, m, 1).getDay() + 6) % 7; // lundi = 0
   const today = localDate();
+  // Séances débloquées du mois affiché (liste visible sur téléphone, où les cases sont trop petites).
+  const unlocked = Array.from({ length: daysInMonth }, (_, i) => localDate(new Date(year, m, i + 1)))
+    .map((iso) => ({ iso, n: daysBetween(progress.startDate, iso) + 1 }))
+    .filter(({ n }) => n >= 1 && n <= total && dayStatus(progress, n) !== 'a-venir')
+    .reverse();
+  const shortDate = (iso: string) => {
+    const [yy, mm, dd] = iso.split('-').map(Number);
+    return new Date(yy, mm - 1, dd).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  };
   const title = new Date(year, m, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 
   return (
@@ -107,6 +116,27 @@ export function Path({ go }: { go: Go }) {
           );
         })}
       </div>
+
+      {unlocked.length > 0 && (
+        <ul className="agenda">
+          {unlocked.map(({ iso, n }) => {
+            const c = dayByNumber(n)!;
+            const st = dayStatus(progress, n);
+            const text = progress.settings.harakat ? cellText(c) : stripHarakat(cellText(c));
+            return (
+              <li key={iso}>
+                <button className={`agenda-row st-${st}`} onClick={() => go({ name: 'day', day: n })}>
+                  <span className="agenda-date">{shortDate(iso)}</span>
+                  <bdi className="agenda-ar" dir="rtl" lang="ar">{text}</bdi>
+                  <span className="agenda-state">
+                    {st === 'fait' ? <Stamp width={26} height={26} className="stamp" /> : LABEL[st]}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
       <div className="legend">
         <span><i className="dot st-fait" /> Fait</span>
