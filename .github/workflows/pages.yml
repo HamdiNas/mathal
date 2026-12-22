@@ -50,5 +50,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Un essai resté en file d'attente ne doit pas écraser une version plus récente.
+      - name: Vérifier que cette version est la dernière
+        run: |
+          latest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "::error::Version dépassée ($GITHUB_SHA), la dernière est $latest."
+            exit 1
+          fi
       - id: deployment
         uses: actions/deploy-pages@v4

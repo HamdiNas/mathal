@@ -59,6 +59,40 @@ export function loadProgress(): Progress {
   }
 }
 
+/** Sauvegarde sous forme de texte, à copier d'un appareil à l'autre. */
+export const exportProgress = (p: Progress) => JSON.stringify({ app: 'mathal', ...p });
+
+/** Relit une sauvegarde ; renvoie null si le texte n'en est pas une. Ne garde que les champs connus et valides. */
+export function importProgress(text: string): Progress | null {
+  const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+  try {
+    const raw = JSON.parse(text.trim());
+    if (raw?.app !== 'mathal' || !isDate(raw.startDate) || typeof raw.completed !== 'object' || !raw.completed) return null;
+    const d = defaultProgress();
+    const completed: Record<number, DayResult> = {};
+    for (const [k, v] of Object.entries(raw.completed as Record<string, Partial<DayResult>>)) {
+      const day = Number(k);
+      if (!Number.isInteger(day) || day < 1 || !v || !isDate(v.date) || !Number.isFinite(v.score) || !Number.isFinite(v.total)) return null;
+      completed[day] = { date: v.date, score: v.score!, total: v.total! };
+    }
+    const s = raw.settings ?? {};
+    const pick = <T,>(v: unknown, allowed: T[], fallback: T) => (allowed.includes(v as T) ? (v as T) : fallback);
+    return {
+      version: 1,
+      startDate: raw.startDate,
+      completed,
+      settings: {
+        harakat: pick(s.harakat, [true, false], d.settings.harakat),
+        arSize: pick<ArSize>(s.arSize, ['m', 'l', 'xl'], d.settings.arSize),
+        unlock: pick<UnlockMode>(s.unlock, ['quotidien', 'libre'], d.settings.unlock),
+        keyboard: pick<KeyboardMode>(s.keyboard, ['app', 'systeme'], d.settings.keyboard),
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const saveProgress = (p: Progress) => localStorage.setItem(KEY, JSON.stringify(p));
 
 /** Le jour du parcours qui correspond à aujourd'hui (jour 1 = date de début). */

@@ -487,7 +487,12 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tabbar, .agenda { display: none; }
 /* Grand écran tactile (tablette, Galaxy Fold déplié) : barres système d'Android et d'iOS. */
-.topbar { height: calc(56px + var(--sa-top)); padding-top: var(--sa-top); }
+.app { --bar-h: calc(56px + var(--sa-top)); }
+.topbar { height: var(--bar-h); padding-top: var(--sa-top); }
+/* iOS 26+ floute le haut des apps web installées, sauf si un élément fixe, opaque et
+   pleine largeur s'y trouve : l'en-tête doit rester en position fixe (hors Electron). */
+.app:not(.is-desktop) { padding-top: var(--bar-h); }
+.app:not(.is-desktop) .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; }
 .topbar { padding-left: max(1.2rem, var(--sa-left)); padding-right: max(1.2rem, var(--sa-right)); }
 .main { padding: 2.5rem max(2rem, var(--sa-right)) calc(4rem + var(--sa-bottom)) max(2rem, var(--sa-left)); }
 .offline-state { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.2rem 0 0; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
@@ -503,9 +508,10 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html, body { overflow: hidden; overscroll-behavior: none; }
   body { font-size: 16px; }
 
+  .app { --bar-h: calc(52px + var(--sa-top)); }
   /* Coquille : en-tête compact sous l'encoche, onglets en bas au-dessus de la barre d'accueil */
   .topbar {
-    grid-template-columns: 1fr auto; height: calc(52px + var(--sa-top));
+    grid-template-columns: 1fr auto;
     padding: var(--sa-top) max(1rem, var(--sa-right)) 0 max(1rem, var(--sa-left));
   }
   .topnav { display: none; }
@@ -683,7 +689,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 /* Téléphone en paysage (et toute fenêtre très basse) : en-tête compact, navigation de séance collée en bas */
 @media (max-height: 520px) and (min-width: 761px) {
-  .topbar { height: calc(46px + var(--sa-top)); }
+  .app { --bar-h: calc(46px + var(--sa-top)); }
   .main { padding-top: 1.1rem; }
   .page-title, .hero-title { font-size: 1.8rem; }
   .lesson-top { margin-bottom: 0.6rem; }
@@ -693,3 +699,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     margin-top: 1rem; padding: 0.55rem 0 calc(0.55rem + var(--sa-bottom));
   }
 }
+
+/* Réglages : sauvegarde de la progression */
+.backup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.backup-text {
+  display: block; width: 100%; min-height: 84px; margin-top: 0.7rem; padding: 0.7rem 0.9rem; resize: vertical;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink);
+  font: 0.85rem/1.45 ui-monospace, Consolas, monospace; word-break: break-all;
+}
+.backup-msg.ok { color: var(--ok); }
+.backup-msg.ko { color: var(--ko); }
+@media (max-width: 760px) { .backup-text { font-size: 16px; } }

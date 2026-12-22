@@ -14,8 +14,8 @@ const fontUrl = 'data:font/woff2;base64,' + fs.readFileSync(font).toString('base
 const page = ({ radius, glyph }) => `<!doctype html><html><head><style>
 @font-face { font-family: Amiri; src: url(${fontUrl}) format('woff2'); font-weight: 700; }
 html, body { margin: 0; width: 512px; height: 512px; background: transparent; overflow: hidden; }
-.i { width: 512px; height: 512px; border-radius: ${radius}px; background: #121212; display: grid; place-items: center; }
-.t { font-family: Amiri; font-weight: 700; font-size: ${glyph}px; color: #f4f3ef; line-height: 1; transform: translateY(-${Math.round(glyph * 0.056)}px); }
+.i { width: 512px; height: 512px; border-radius: ${radius}px; background: #ffffff; display: grid; place-items: center; }
+.t { font-family: Amiri; font-weight: 700; font-size: ${glyph}px; color: #121212; line-height: 1; transform: translateY(-${Math.round(glyph * 0.056)}px); }
 </style></head><body><div class="i"><div class="t" lang="ar" dir="rtl">مَثَل</div></div></body></html>`;
 
 const OUT = [

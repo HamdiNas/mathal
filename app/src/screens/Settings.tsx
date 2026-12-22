@@ -3,6 +3,7 @@ import { isTouch, offlineReady, offlineSupported } from '../platform';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
 import { desktop } from '../desktop';
+import { Backup } from '../components/Backup';
 import { Button } from '../components/Button';
 
 export function Settings() {
@@ -100,6 +101,8 @@ export function Settings() {
         </div>
         <p className="muted">Parcours commencé le {new Date(progress.startDate).toLocaleDateString('fr-FR')}.</p>
       </section>
+
+      <Backup />
 
       <section className="setting danger">
         <h3>Recommencer à zéro</h3>

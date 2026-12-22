@@ -35,7 +35,9 @@ const offline = (): Plugin => ({
     const files = [...Object.keys(bundle), ...readdirSync('public')].filter((f) => !f.endsWith('.map') && f !== 'sw.js');
     const urls = [...new Set(['./', './index.html', ...files.map((f) => './' + f)])];
     const template = readFileSync('scripts/sw.template.js', 'utf8');
-    const version = createHash('sha256').update(template + urls.join('\n')).digest('hex').slice(0, 12);
+    const version = readdirSync('public')
+      .reduce((h, f) => h.update(readFileSync('public/' + f)), createHash('sha256').update(template + urls.join('\n')))
+      .digest('hex').slice(0, 12);
     const source = template
       .replace('__VERSION__', version)
       .replace('__PRECACHE__', JSON.stringify(urls, null, 2));
