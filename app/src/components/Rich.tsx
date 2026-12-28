@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { ARABIC_RUN, stripHarakat } from '../domain/arabic';
+import { ARABIC_RUN, VOWEL_SIGN, stripHarakat } from '../domain/arabic';
 import { TERM_RE, termFor } from '../content/glossary';
 import type { GlossaryTerm } from '../domain/types';
 
@@ -13,7 +13,7 @@ export function Term({ term, children }: { term: GlossaryTerm; children: ReactNo
           <strong>{term.term}</strong>
           <bdi className="ar-inline" dir="rtl" lang="ar">{term.ar}</bdi>
         </span>
-        <span className="term-tip-fr">{term.fr}</span>
+        <span className="term-tip-fr">{withArabic(term.fr, 'fr', false)}</span>
         <span className="term-tip-def">{withArabic(term.def, 'def', false)}</span>
       </span>
     </span>
@@ -40,6 +40,17 @@ function withArabic(text: string, keyBase: string, terms = true): ReactNode[] {
   for (const m of text.matchAll(ARABIC_RUN)) {
     const i = m.index ?? 0;
     if (i > last) pushLatin(text.slice(last, i), `${keyBase}-${last}`);
+    const signs = m[0].split(/\s+/);
+    if (signs.every((s) => VOWEL_SIGN.test(s))) {
+      signs.forEach((s, n) => {
+        if (n) out.push(' ');
+        out.push(
+          <bdi key={`${keyBase}-${i}-${n}`} className="ar-inline ar-sign" dir="rtl" lang="ar">{`ـ${s}ـ`}</bdi>,
+        );
+      });
+      last = i + m[0].length;
+      continue;
+    }
     out.push(
       <bdi key={`${keyBase}-${i}`} className="ar-inline" dir="rtl" lang="ar">
         {m[0]}

@@ -336,7 +336,7 @@ export const week4: DayContent[] = [
       },
       {
         id: 'w4-nasaha', ar: 'نَصَحَ', fr: 'conseiller (quelqu\'un), donner un conseil sincère', type: 'verbe', root: 'ن ص ح', present: 'يَنْصَحُ',
-        note: 'Modèle فَعَلَ (a-a-a), régulier : نَصَحْتُ « j\'ai conseillé ».',
+        note: 'Modèle فَعَلَ, régulier : نَصَحْتُ « j\'ai conseillé ».',
       },
     ],
     focus: {
@@ -486,9 +486,9 @@ export const week4: DayContent[] = [
           ],
           table: [
             ['Cas', 'أَخٌ annexé', 'أَبٌ annexé'],
-            ['nominatif (u)', 'أَخُو', 'أَبُو'],
-            ['accusatif (a)', 'أَخَا', 'أَبَا'],
-            ['génitif (i)', 'أَخِي', 'أَبِي'],
+            ['nominatif ـُ', 'أَخُو', 'أَبُو'],
+            ['accusatif ـَ', 'أَخَا', 'أَبَا'],
+            ['génitif ـِ', 'أَخِي', 'أَبِي'],
           ],
           examples: [
             { ar: 'أَخُو الْوَلَدِ كَبِيرٌ', fr: 'Le frère du garçon est grand.', note: 'mubtadaʾ → nominatif : أَخُو' },
@@ -498,7 +498,7 @@ export const week4: DayContent[] = [
         },
         {
           body: [
-            'L\'accusatif (le cas en « a ») viendra au module 2. Pour l\'instant, il suffit de **reconnaître** ces formes : un و, un ا ou un ي après أَخ ou أَب annonce une annexion.',
+            'L\'accusatif (le cas en fatḥa) viendra au module 2. Pour l\'instant, il suffit de **reconnaître** ces formes : un و, un ا ou un ي après أَخ ou أَب annonce une annexion.',
             'Sans annexion, rien de spécial : أَخٌ « un frère », الْأَخُ « le frère », مِنْ أَخٍ « d\'un frère ».',
           ],
         },
@@ -889,7 +889,7 @@ export const week4: DayContent[] = [
       { type: 'qcm', skill: 'grammaire', prompt: 'Complète : الشَّمْسُ ـــــ (Le soleil est grand.)', choices: ['كَبِيرٌ', 'كَبِيرَةٌ'], answer: 1, explanation: 'شَمْسٌ est féminin sans ة : le khabar adjectif prend ة.' },
       { type: 'qcm', skill: 'conjugaison', prompt: 'Comment dit-on « j\'ai semé » ?', choices: ['زَرَعْتُ', 'زَرَعَتْ', 'زَرَعْنَا'], answer: 0, explanation: 'ـْتُ = je : زَرَعْتُ. زَرَعَتْ = elle a semé ; زَرَعْنَا = nous avons semé.' },
       { type: 'saisie', skill: 'vocabulaire', prompt: 'Écris en arabe « la patience ».', answers: ['الصَّبْرُ', 'صَبْرٌ'], harakat: false, explanation: 'الصَّبْرُ (racine ص ب ر), comme le verbe صَبَرَ « il a patienté ».' },
-      { type: 'qcm', skill: 'grammaire', prompt: 'Après une préposition, le nom se met…', choices: ['au nominatif (u)', 'au génitif (i)', 'sans changement'], answer: 1, explanation: 'Préposition → génitif : ـِ (défini) ou ـٍ (indéfini).' },
+      { type: 'qcm', skill: 'grammaire', prompt: 'Après une préposition, le nom se met…', choices: ['au nominatif ـُ', 'au génitif ـِ', 'sans changement'], answer: 1, explanation: 'Préposition → génitif : ـِ (défini) ou ـٍ (indéfini).' },
       { type: 'qcm', skill: 'grammaire', prompt: 'Complète : الْوَقْتُ مِنْ ـــــ (Le temps est d\'or.)', choices: ['ذَهَبٌ', 'ذَهَبٍ', 'الذَّهَبُ'], answer: 1, explanation: 'Après مِنْ : génitif. Le mot est indéfini, donc tanwīn ـٍ.' },
       { type: 'qcm', skill: 'conjugaison', prompt: 'Que signifie كَتَبُوا ?', choices: ['ils ont écrit', 'nous avons écrit', 'vous avez écrit', 'elles ont écrit'], answer: 0, explanation: 'ـُوا = ils (le ا ne se prononce pas). Nous = كَتَبْنَا, vous = كَتَبْتُمْ, elles = كَتَبْنَ.' },
       { type: 'saisie', skill: 'conjugaison', prompt: 'Écris « nous avons récolté », avec les voyelles.', answers: ['حَصَدْنَا'], harakat: true, explanation: 'Terminaison ـْنَا pour « nous » : حَصَدْنَا.' },

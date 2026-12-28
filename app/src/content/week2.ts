@@ -47,7 +47,7 @@ export const week2: DayContent[] = [
       ruleId: 'C1',
       isNew: false,
       intro: [
-        'Encore la tournure مَنْ + passé, comme au jour 6 : « quiconque a semé a récolté ». زَرَعَ et حَصَدَ suivent tous les deux le modèle **فَعَلَ (a-a-a)**.',
+        'Encore la tournure مَنْ + passé, comme au jour 6 : « quiconque a semé a récolté ». زَرَعَ et حَصَدَ suivent tous les deux le modèle **فَعَلَ**.',
         "Jusqu'ici, tu connais « il » (زَرَعَ) et « elle » (زَرَعَتْ). Aujourd'hui : **je** et **tu**. Bonne nouvelle : le pronom est contenu dans la terminaison du verbe. زَرَعْتُ suffit pour dire « j'ai semé ».",
       ],
       sections: [
@@ -68,16 +68,18 @@ export const week2: DayContent[] = [
         {
           heading: 'Quatre formes, une seule écriture',
           body: [
-            "Sans voyelles, زَرَعْتُ، زَرَعْتَ، زَرَعْتِ et زَرَعَتْ s'écrivent tous زرعت ! Seules les voyelles font la différence :",
-            '• ـْتُ (u) = je · ـْتَ (a) = tu, à un homme · ـْتِ (i) = tu, à une femme ;',
-            '• ـَتْ = elle : cette fois, le ع garde sa voyelle **a**, et c\'est le ت qui porte le sukūn.',
+            "Sans voyelles, زَرَعْتُ، زَرَعْتَ، زَرَعْتِ et زَرَعَتْ s'écrivent tous زرعت ! La voyelle du ت fait la différence :",
+            '• ـُ = je ;',
+            '• ـَ = tu, à un homme ;',
+            '• ـِ = tu, à une femme ;',
+            '• ـْ = elle. Cette fois, le ت porte un sukūn, et le ع garde sa fatḥa.',
           ],
         },
         {
           heading: 'Même recette pour tous les modèles',
           body: ['Les terminaisons sont les mêmes pour tous les verbes. La voyelle du milieu, elle, ne bouge pas :'],
           examples: [
-            { ar: 'فَهِمْتُ', fr: "J'ai compris.", note: 'modèle فَعِلَ : le i reste.' },
+            { ar: 'فَهِمْتُ', fr: "J'ai compris.", note: 'modèle فَعِلَ : la kasra du milieu reste.' },
             { ar: 'صَبَرْتِ', fr: 'Tu as patienté. (à une femme)' },
             { ar: 'حَصَدْتَ', fr: 'Tu as récolté. (à un homme)' },
           ],
@@ -90,21 +92,21 @@ export const week2: DayContent[] = [
         prompt: "Comment dit-on « j'ai semé » ?",
         choices: ['زَرَعْتَ', 'زَرَعْتُ', 'زَرَعَتْ', 'زَرَعْتِ'],
         answer: 1,
-        explanation: 'La terminaison ـْتُ (avec u) correspond à أَنَا « je ». زَرَعْتَ = tu (à un homme), زَرَعْتِ = tu (à une femme), زَرَعَتْ = elle.',
+        explanation: 'La terminaison ـْتُ, avec une ḍamma, correspond à أَنَا « je ». زَرَعْتَ = tu (à un homme), زَرَعْتِ = tu (à une femme), زَرَعَتْ = elle.',
       },
       {
         type: 'qcm', skill: 'conjugaison',
         prompt: 'Que signifie حَصَدْتِ ?',
         choices: ['elle a récolté', "j'ai récolté", 'tu as récolté (à une femme)', 'tu as récolté (à un homme)'],
         answer: 2,
-        explanation: 'ـْتِ (avec i) correspond à أَنْتِ, « tu » quand on parle à une femme.',
+        explanation: 'ـْتِ, avec une kasra, correspond à أَنْتِ, « tu » quand on parle à une femme.',
       },
       {
         type: 'qcm', skill: 'conjugaison',
         prompt: 'Tu demandes à un homme : « Tu as compris ? » Quelle forme de فَهِمَ emploies-tu ?',
         choices: ['فَهِمْتَ', 'فَهِمْتِ', 'فَهِمَتْ'],
         answer: 0,
-        explanation: 'À un homme, on dit أَنْتَ : terminaison ـْتَ (avec a). La question se marque simplement par l\'intonation.',
+        explanation: 'À un homme, on dit أَنْتَ : terminaison ـْتَ, avec une fatḥa. La question se marque simplement par l\'intonation.',
       },
       {
         type: 'qcm', skill: 'conjugaison',
@@ -186,8 +188,8 @@ export const week2: DayContent[] = [
       ruleId: 'G4',
       isNew: true,
       intro: [
-        "Pour la première fois, un mot se termine par ـٍ : ذَهَبٍ. C'est bien un tanwīn (le mot est indéfini), mais avec le son **i** : « -in ».",
-        "Pourquoi ? Parce qu'il suit مِنْ, une **préposition** (ḥarf jarr). Après une préposition, le nom passe au **génitif**, le cas en i.",
+        "Pour la première fois, un mot se termine par ـٍ : ذَهَبٍ. C'est bien un tanwīn (le mot est indéfini), mais avec une **kasra** doublée.",
+        "Pourquoi ? Parce qu'il suit مِنْ, une **préposition** (ḥarf jarr). Après une préposition, le nom passe au **génitif**, le cas en kasra.",
         "Remarque aussi le khabar : ce n'est pas un seul mot, mais le groupe مِنْ ذَهَبٍ « d'or ». Un groupe préposition + nom qui sert de khabar s'appelle un **shibh jumla**.",
       ],
     },
@@ -197,7 +199,7 @@ export const week2: DayContent[] = [
         prompt: 'Pourquoi ذَهَبٍ se termine-t-il par ـٍ ?',
         choices: ["Parce qu'il est féminin", "Parce qu'il suit la préposition مِنْ", "Parce qu'il est le mubtadaʾ"],
         answer: 1,
-        explanation: 'Après une préposition (ḥarf jarr), le nom se met au génitif. ذَهَبٍ est indéfini : génitif en ـٍ « -in ».',
+        explanation: 'Après une préposition (ḥarf jarr), le nom se met au génitif. ذَهَبٍ est indéfini : génitif en ـٍ.',
       },
       {
         type: 'qcm', skill: 'grammaire',
@@ -229,7 +231,7 @@ export const week2: DayContent[] = [
       },
       {
         type: 'saisie', skill: 'grammaire',
-        prompt: "Écris avec les voyelles : « d'or ».",
+        prompt: "Écris « d'or » avec les voyelles : la préposition, puis le nom.",
         answers: ['مِنْ ذَهَبٍ'],
         harakat: true,
         hint: 'Génitif indéfini : ـٍ',
@@ -298,7 +300,7 @@ export const week2: DayContent[] = [
       },
       {
         id: 'w2-ala', ar: 'عَلَى', fr: 'sur', type: 'particule',
-        note: 'Le ى final se prononce comme un alif (alif maqṣūra) : on lit ʿalā.',
+        note: 'Le ى final se prononce comme un alif (alif maqṣūra).',
       },
     ],
     focus: {
@@ -433,17 +435,17 @@ export const week2: DayContent[] = [
       isNew: false,
       intro: [
         "Même construction qu'au jour 9 : un mubtadaʾ (الْحَيَاءُ) suivi d'un khabar formé d'une préposition et d'un nom (مِنَ الْإِيمَانِ). Le khabar est un **shibh jumla**.",
-        "Mais regarde la préposition : elle s'écrit مِنَ, avec un **a**, et non مِنْ ! Devant l'article, deux consonnes sans voyelle se suivraient (le ن de مِنْ et le ل de ال). On ajoute donc une **voyelle de liaison** pour enchaîner : *mina l-īmāni*.",
+        "Mais regarde la préposition : elle s'écrit مِنَ, avec une **fatḥa**, et non مِنْ ! Devant l'article, deux consonnes sans voyelle se suivraient (le ن de مِنْ et le ل de ال). On ajoute donc une **voyelle de liaison** pour enchaîner : مِنَ الْإِيمَانِ.",
       ],
       sections: [
         {
           heading: 'La voyelle de liaison',
           body: [
-            "Quand un mot finit par un sukūn et que le suivant commence par ال, on ajoute une voyelle pour enchaîner. C'est en général un **i**, mais مِنْ prend un **a** :",
+            "Quand un mot finit par un sukūn et que le suivant commence par ال, on ajoute une voyelle pour enchaîner. C'est en général une **kasra** ـِ, mais مِنْ prend une **fatḥa** ـَ :",
           ],
           examples: [
-            { ar: 'مِنَ الْبَيْتِ', fr: 'de la maison', note: 'mina l-bayti' },
-            { ar: 'عَنِ الْعِلْمِ', fr: 'au sujet du savoir', note: 'عَنْ « au sujet de » prend un i : ʿani l-ʿilmi' },
+            { ar: 'مِنَ الْبَيْتِ', fr: 'de la maison', note: 'liaison en fatḥa' },
+            { ar: 'عَنِ الْعِلْمِ', fr: 'au sujet du savoir', note: 'عَنْ « au sujet de » prend une kasra' },
             { ar: 'مِنْ بَيْتٍ', fr: "d'une maison", note: "pas d'ال → pas de changement" },
           ],
         },
@@ -459,7 +461,7 @@ export const week2: DayContent[] = [
         {
           heading: "À l'oral",
           body: [
-            "Le ي de فِي et le ى de عَلَى s'abrègent devant ال : فِي الْبَيْتِ se prononce *fi l-bayti*, عَلَى الْحَجَرِ *ʿala l-ḥajari*. À l'écrit, rien ne change.",
+            "Le ي de فِي et le ى de عَلَى s'abrègent à l'oral devant ال : فِي الْبَيْتِ, عَلَى الْحَجَرِ. À l'écrit, rien ne change.",
           ],
         },
       ],
@@ -502,7 +504,7 @@ export const week2: DayContent[] = [
       },
       {
         type: 'saisie', skill: 'grammaire',
-        prompt: 'Écris avec les voyelles : « de la maison ».',
+        prompt: 'Écris « de la maison » (on en sort) avec les voyelles : la préposition, puis le nom.',
         answers: ['مِنَ الْبَيْتِ'],
         harakat: true,
         hint: 'Attention à la voyelle de liaison de مِنْ',
@@ -590,7 +592,7 @@ export const week2: DayContent[] = [
           heading: 'Trois pièges',
           body: [
             '• ـْنَا (nous) et ـْنَ (elles) se ressemblent : وَجَدْنَا « nous avons trouvé » ≠ وَجَدْنَ « elles ont trouvé ».',
-            "• Dans وَجَدُوا, le ا final ne se prononce pas : c'est l'**alif de protection**. On lit *wajadū*.",
+            "• Dans وَجَدُوا, le ا final ne se prononce pas : c'est l'**alif de protection**.",
             '• أَنْتُمْ et هُمْ s\'emploient aussi pour un groupe **mixte** (hommes et femmes). أَنْتُنَّ et هُنَّ sont réservés à un groupe de femmes.',
           ],
         },
@@ -635,7 +637,7 @@ export const week2: DayContent[] = [
         prompt: 'Pourquoi y a-t-il un ا à la fin de وَجَدُوا ?',
         choices: ['Il marque le féminin', "C'est l'alif de protection : il s'écrit mais ne se prononce pas", 'Il indique un nom indéfini'],
         answer: 1,
-        explanation: "Le ا de ـُوا (ils) est un « alif de protection » : purement graphique, il ne se prononce pas. On lit *wajadū*.",
+        explanation: "Le ا de ـُوا (ils) est un « alif de protection » : purement graphique, il ne se prononce pas.",
       },
       {
         type: 'qcm', skill: 'conjugaison',
@@ -843,7 +845,7 @@ export const week2: DayContent[] = [
         answers: ['كَتَبْتِ'],
         harakat: true,
         hint: 'Terminaison ـْتِ',
-        explanation: 'أَنْتِ → ـْتِ (avec i) : كَتَبْتِ.',
+        explanation: 'أَنْتِ → ـْتِ, avec une kasra : كَتَبْتِ.',
       },
       {
         type: 'saisie', skill: 'grammaire',

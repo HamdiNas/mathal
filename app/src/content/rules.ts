@@ -23,9 +23,9 @@ export const rules: Rule[] = [
       {
         heading: 'Le cas nominatif',
         body: [
-          'Le mubtadaʾ et le khabar sont tous les deux au **nominatif** (مَرْفُوعٌ, *marfūʿ*). On le reconnaît à la voyelle finale **u** :',
+          'Le mubtadaʾ et le khabar sont tous les deux au **nominatif** (مَرْفُوعٌ, *marfūʿ*). On le reconnaît à la **ḍamma** finale :',
           '• ـُ (ḍamma) sur un mot défini : الْبَيْتُ ;',
-          '• ـٌ (ḍamma + tanwīn, « -un ») sur un mot indéfini : كَبِيرٌ.',
+          '• ـٌ (ḍamma + tanwīn) sur un mot indéfini : كَبِيرٌ.',
         ],
         examples: [
           { ar: 'الْبَيْتُ كَبِيرٌ', fr: 'La maison est grande.' },
@@ -147,13 +147,13 @@ export const rules: Rule[] = [
       {
         heading: 'Les 3 modèles du passé',
         body: [
-          'La 1ʳᵉ et la 3ᵉ consonne portent toujours un **a**. La voyelle de la 2ᵉ consonne varie : elle s\'apprend avec chaque verbe. Les grammairiens arabes utilisent la racine ف ع ل (« faire ») comme modèle :',
+          'La 1ʳᵉ et la 3ᵉ consonne portent toujours une **fatḥa** ـَ. La voyelle de la 2ᵉ consonne varie : elle s\'apprend avec chaque verbe. Les grammairiens arabes utilisent la racine ف ع ل (« faire ») comme modèle :',
         ],
         table: [
           ['Modèle', 'Exemples'],
-          ['فَعَلَ (a-a-a)', 'صَبَرَ patienter · كَتَبَ écrire · زَرَعَ semer'],
-          ['فَعِلَ (a-i-a)', 'ظَفِرَ triompher · فَهِمَ comprendre · شَرِبَ boire'],
-          ['فَعُلَ (a-u-a)', 'كَبُرَ grandir · كَرُمَ être généreux'],
+          ['فَعَلَ', 'صَبَرَ patienter · كَتَبَ écrire · زَرَعَ semer'],
+          ['فَعِلَ', 'ظَفِرَ triompher · فَهِمَ comprendre · شَرِبَ boire'],
+          ['فَعُلَ', 'كَبُرَ grandir · كَرُمَ être généreux'],
         ],
       },
       {
@@ -210,14 +210,14 @@ export const rules: Rule[] = [
     title: 'Les prépositions et le génitif',
     titleAr: 'حُرُوفُ الْجَرِّ',
     summary:
-      'Après une préposition (فِي، مِنْ، عَلَى، بِـ، لِـ، كَـ…), le nom se met au génitif (majrūr) : voyelle i, ـِ ou ـٍ.',
+      'Après une préposition (فِي، مِنْ، عَلَى، بِـ، لِـ، كَـ…), le nom se met au génitif (majrūr) : ـِ ou ـٍ.',
     sections: [
       {
         body: [
           'Une **préposition** (حَرْفُ جَرٍّ, *ḥarf jarr*) relie un nom au reste de la phrase : « dans », « sur », « de »…',
-          'Le nom qui la suit se met au **génitif** (مَجْرُورٌ, *majrūr*), le cas en **i** :',
+          'Le nom qui la suit se met au **génitif** (مَجْرُورٌ, *majrūr*), le cas en **kasra** :',
           '• ـِ (kasra) sur un mot défini : فِي الْبَيْتِ ;',
-          '• ـٍ (kasra + tanwīn, « -in ») sur un mot indéfini : مِنْ ذَهَبٍ.',
+          '• ـٍ (kasra + tanwīn) sur un mot indéfini : مِنْ ذَهَبٍ.',
         ],
         examples: [
           { ar: 'فِي الْبَيْتِ', fr: 'dans la maison' },

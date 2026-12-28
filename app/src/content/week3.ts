@@ -99,7 +99,7 @@ export const week3: DayContent[] = [
       {
         type: 'saisie', skill: 'vocabulaire',
         prompt: 'Écris le mot arabe qui signifie « clé ».',
-        answers: ['مِفْتَاحٌ'],
+        answers: ['مِفْتَاحٌ', 'الْمِفْتَاحُ'],
         harakat: false,
         explanation: 'مِفْتَاحٌ, de la racine ف ت ح (ouvrir). Pluriel : مَفَاتِيحُ.',
       },
@@ -571,7 +571,7 @@ export const week3: DayContent[] = [
           body: [
             '• Un nom suivi d\'un pronom suffixe est **défini** : jamais d\'ال ni de tanwīn. الْبَيْتُكَ et بَيْتٌكَ sont impossibles.',
             '• Le nom garde sa voyelle de cas devant le suffixe (بَيْتُكَ), sauf devant ـِي, qui l\'absorbe : بَيْتِي.',
-            '• Après un son i, ـهُ se prononce ـهِ : فِي بَيْتِهِ.',
+            '• Après une kasra, ـهُ devient ـهِ : فِي بَيْتِهِ.',
           ],
           examples: [
             { ar: 'لِسَانُكِ حِصَانُكِ', fr: 'Ta langue est ton cheval.', note: 'Le proverbe adressé à une femme : ـكِ.' },
@@ -628,7 +628,7 @@ export const week3: DayContent[] = [
       {
         type: 'saisie', skill: 'vocabulaire',
         prompt: 'Écris le mot arabe qui signifie « langue ».',
-        answers: ['لِسَانٌ'],
+        answers: ['لِسَانٌ', 'اللِّسَانُ'],
         harakat: false,
         explanation: 'لِسَانٌ : la langue (l\'organe) et aussi la langue parlée. Pluriel : أَلْسِنَةٌ.',
       },

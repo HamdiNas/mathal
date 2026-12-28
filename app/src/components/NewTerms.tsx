@@ -13,7 +13,7 @@ export function NewTerms({ day, compact = false }: { day: number; compact?: bool
           {terms.map((t) => (
             <li key={t.id}>
               <strong>{t.term}</strong> <bdi className="ar-inline" dir="rtl" lang="ar">{t.ar}</bdi>
-              <span className="muted"> — {t.fr}</span>
+              <span className="muted"> — <Rich text={t.fr} terms={false} /></span>
             </li>
           ))}
         </ul>
@@ -28,7 +28,7 @@ export function NewTerms({ day, compact = false }: { day: number; compact?: bool
             <dt>
               <strong>{t.term}</strong>
               <bdi className="ar-inline" dir="rtl" lang="ar">{t.ar}</bdi>
-              <span className="muted">{t.fr}</span>
+              <span className="muted"><Rich text={t.fr} terms={false} /></span>
             </dt>
             <dd><Rich text={t.def} terms={false} /></dd>
           </div>

@@ -88,7 +88,7 @@ export function Notebook() {
                   <bdi className="ar-inline" dir="rtl" lang="ar">{t.ar}</bdi>
                 </dt>
                 <dd>
-                  <span className="lexicon-fr">{t.fr}</span>
+                  <span className="lexicon-fr"><Rich text={t.fr} terms={false} /></span>
                   <span className="muted"><Rich text={t.def} terms={false} /></span>
                 </dd>
               </div>

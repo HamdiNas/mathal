@@ -22,18 +22,18 @@ export const glossary: GlossaryTerm[] = [
     def: 'Celui qui fait l\'action, dans une phrase verbale. Il peut être contenu dans le verbe : صَبَرَ = « il a patienté ».',
   },
   {
-    id: 'marfu', term: 'nominatif', ar: 'مَرْفُوعٌ', fr: 'cas en « u »',
+    id: 'marfu', term: 'nominatif', ar: 'مَرْفُوعٌ', fr: 'cas en ḍamma ـُ',
     def: 'Le cas du mubtadaʾ, du khabar et du fāʿil. Marque : ـُ (défini) ou ـٌ (indéfini).',
     match: ['nominatif', 'marfūʿ'],
   },
   {
-    id: 'majrur', term: 'génitif', ar: 'مَجْرُورٌ', fr: 'cas en « i »',
+    id: 'majrur', term: 'génitif', ar: 'مَجْرُورٌ', fr: 'cas en kasra ـِ',
     def: 'Le cas du nom après une préposition et du 2ᵉ terme d\'une annexion. Marque : ـِ (défini) ou ـٍ (indéfini).',
     match: ['génitif', 'majrūr'],
   },
   {
     id: 'tanwin', term: 'tanwīn', ar: 'التَّنْوِينُ', fr: 'voyelle finale doublée',
-    def: 'Voyelle finale doublée (ـٌ ـٍ ـً), prononcée -un, -in, -an. Elle marque un nom indéfini.',
+    def: 'Voyelle finale doublée : ـٌ ـٍ ـً. Elle marque un nom indéfini.',
   },
   {
     id: 'marifa', term: 'défini', ar: 'مَعْرِفَةٌ', fr: 'déterminé (le, la)',
@@ -41,16 +41,16 @@ export const glossary: GlossaryTerm[] = [
     match: ['défini', 'indéfini'],
   },
   {
-    id: 'harakat', term: 'ḍamma', ar: 'الضَّمَّةُ', fr: 'voyelle brève u (ـُ)',
-    def: 'Petite boucle au-dessus de la lettre : son « u ». Marque du nominatif.',
+    id: 'harakat', term: 'ḍamma', ar: 'الضَّمَّةُ', fr: 'voyelle brève ـُ',
+    def: 'Petite boucle au-dessus de la lettre. Marque du nominatif.',
   },
   {
-    id: 'kasra', term: 'kasra', ar: 'الْكَسْرَةُ', fr: 'voyelle brève i (ـِ)',
-    def: 'Petit trait sous la lettre : son « i ». Marque du génitif.',
+    id: 'kasra', term: 'kasra', ar: 'الْكَسْرَةُ', fr: 'voyelle brève ـِ',
+    def: 'Petit trait sous la lettre. Marque du génitif.',
   },
   {
-    id: 'fatha', term: 'fatḥa', ar: 'الْفَتْحَةُ', fr: 'voyelle brève a (ـَ)',
-    def: 'Petit trait au-dessus de la lettre : son « a ».',
+    id: 'fatha', term: 'fatḥa', ar: 'الْفَتْحَةُ', fr: 'voyelle brève ـَ',
+    def: 'Petit trait au-dessus de la lettre.',
   },
   {
     id: 'sukun', term: 'sukūn', ar: 'السُّكُونُ', fr: 'absence de voyelle (ـْ)',

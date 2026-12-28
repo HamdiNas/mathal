@@ -93,9 +93,9 @@ export const week1: DayContent[] = [
         type: 'qcm', skill: 'grammaire',
         niveau: 'debutant',
         prompt: 'Quelle terminaison indique que نُورٌ est au nominatif indéfini ?',
-        choices: ['ـٌ (-un)', 'ـً (-an)', 'ـٍ (-in)'],
+        choices: ['ـٌ', 'ـً', 'ـٍ'],
         answer: 0,
-        explanation: 'Le nominatif se reconnaît au son « u ». Sur un mot indéfini, il est doublé (tanwīn) : ـٌ « -un ».',
+        explanation: 'Le nominatif se reconnaît à la ḍamma. Sur un mot indéfini, elle est doublée (tanwīn) : ـٌ.',
       },
       {
         type: 'qcm', skill: 'vocabulaire',
@@ -107,7 +107,7 @@ export const week1: DayContent[] = [
       {
         type: 'saisie', skill: 'vocabulaire',
         prompt: 'Écris en arabe : « lumière ».',
-        answers: ['نُورٌ'],
+        answers: ['نُورٌ', 'النُّورُ'],
         harakat: false,
         hint: 'Racine ن و ر.',
         explanation: 'نُورٌ, de la racine ن و ر.',
@@ -592,7 +592,7 @@ export const week1: DayContent[] = [
       isNew: true,
       intro: [
         'Premier proverbe avec des **verbes** ! صَبَرَ et ظَفِرَ sont au **passé**, sous leur forme la plus simple : « il a patienté », « il a triomphé ».',
-        'Regarde les voyelles : صَبَرَ fait **a-a-a**, mais ظَفِرَ fait **a-i-a**. La voyelle du milieu change d\'un verbe à l\'autre : c\'est ce que nous allons voir.',
+        'Regarde les voyelles : au milieu, صَبَرَ porte une **fatḥa** ـَ, mais ظَفِرَ porte une **kasra** ـِ. La voyelle du milieu change d\'un verbe à l\'autre : c\'est ce que nous allons voir.',
       ],
     },
     exercises: [
@@ -615,9 +615,9 @@ export const week1: DayContent[] = [
         type: 'qcm', skill: 'conjugaison',
         niveau: 'debutant',
         prompt: 'Quel est le modèle de ظَفِرَ ?',
-        choices: ['فَعَلَ (a-a-a)', 'فَعِلَ (a-i-a)', 'فَعُلَ (a-u-a)'],
+        choices: ['فَعَلَ', 'فَعِلَ', 'فَعُلَ'],
         answer: 1,
-        explanation: 'La 2ᵉ consonne (ف) porte un i (kasra) : ظَفِرَ suit le modèle فَعِلَ, comme فَهِمَ et شَرِبَ.',
+        explanation: 'La 2ᵉ consonne (ف) porte une kasra : ظَفِرَ suit le modèle فَعِلَ, comme فَهِمَ et شَرِبَ.',
       },
       {
         type: 'qcm', skill: 'vocabulaire',
@@ -645,7 +645,7 @@ export const week1: DayContent[] = [
         prompt: 'Écris « elle a triomphé », avec les voyelles (verbe ظَفِرَ).',
         answers: ['ظَفِرَتْ'],
         harakat: true,
-        explanation: 'On garde la base ظَفِرَ (modèle a-i-a) et on ajoute ـَتْ : ظَفِرَتْ.',
+        explanation: 'On garde la base ظَفِرَ (modèle فَعِلَ) et on ajoute ـَتْ : ظَفِرَتْ.',
       },
     ],
     culture:

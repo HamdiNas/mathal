@@ -94,6 +94,7 @@ p { margin: 0.4rem 0; }
 
 /* ───────── Arabe ───────── */
 .ar-inline { font-family: var(--font-ar); font-size: calc(1.12em * var(--ar-scale)); line-height: 1.4; unicode-bidi: isolate; }
+.ar-sign { font-size: calc(1.7em * var(--ar-scale)); line-height: 1; margin: 0 0.12em; white-space: nowrap; }
 .ar-block { font-family: var(--font-ar); font-size: calc(1.4rem * var(--ar-scale)); line-height: 1.9; text-align: right; }
 
 /* ───────── Boutons ───────── */
