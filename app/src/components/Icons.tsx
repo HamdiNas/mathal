@@ -23,6 +23,12 @@ export const ArrowLeft = (p: SVGProps<SVGSVGElement>) => (
 export const Check = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
+export const Speaker = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+);
+export const Stop = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
+);
 export const Lock = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
 );

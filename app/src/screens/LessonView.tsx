@@ -7,6 +7,8 @@ import { NewTerms } from '../components/NewTerms';
 import { visibleRuleSections } from '../content/terms';
 import { Quiz, type QuizResult } from '../components/Quiz';
 import { Button } from '../components/Button';
+import { ListenButton } from '../components/ListenButton';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { FolderTabs } from '../components/FolderTabs';
 import { Eye, EyeOff } from '../components/Icons';
 import { localDate } from '../domain/progress';
@@ -50,22 +52,31 @@ function WordCard({ w }: { w: Word }) {
   );
 }
 
-/** Étape 1 : le proverbe seul. L'apprenant cherche d'abord, puis révèle (traduction, puis sens). */
-function ProverbStep({ lesson }: { lesson: Lesson }) {
-  const { progress } = useStore();
-  const [harakat, setHarakat] = useState(progress.settings.harakat);
-  const [attempt, setAttempt] = useState('');
-  const [reveal, setReveal] = useState<0 | 1 | 2>(0);
+interface ProverbState {
+  harakat: boolean;
+  attempt: string;
+  reveal: 0 | 1 | 2;
+}
+
+/**
+ * Étape 1 : le proverbe seul. L'apprenant cherche d'abord, puis révèle (traduction, puis sens).
+ * L'état vit dans la leçon : on le retrouve en revenant sur cet onglet.
+ */
+function ProverbStep({ lesson, state, set }: { lesson: Lesson; state: ProverbState; set: (s: Partial<ProverbState>) => void }) {
+  const { harakat, attempt, reveal } = state;
   const p = lesson.proverb;
 
   return (
     <div className="proverb-step">
       <div className="proverb-stage">
         <ArabicBlock text={p.ar} className="proverb-ar" harakat={harakat} />
-        <button className="chip" onClick={() => setHarakat(!harakat)}>
-          {harakat ? <EyeOff width={15} height={15} /> : <Eye width={15} height={15} />}
-          {harakat ? 'Masquer les voyelles' : 'Afficher les voyelles'}
-        </button>
+        <div className="chips">
+          <ListenButton text={p.ar} />
+          <button type="button" className="chip" onClick={() => set({ harakat: !harakat })}>
+            {harakat ? <EyeOff width={15} height={15} /> : <Eye width={15} height={15} />}
+            {harakat ? 'Masquer les voyelles' : 'Afficher les voyelles'}
+          </button>
+        </div>
       </div>
 
       {reveal === 0 && (
@@ -76,11 +87,11 @@ function ProverbStep({ lesson }: { lesson: Lesson }) {
             className="attempt"
             placeholder="Ta traduction (facultatif)…"
             value={attempt}
-            onChange={(e) => setAttempt(e.target.value)}
+            onChange={(e) => set({ attempt: e.target.value })}
             rows={2}
           />
           <div className="think-actions">
-            <Button variant="primary" arrow="next" onClick={() => setReveal(1)}>Révéler la traduction</Button>
+            <Button variant="primary" arrow="next" onClick={() => set({ reveal: 1 })}>Révéler la traduction</Button>
           </div>
         </div>
       )}
@@ -100,7 +111,7 @@ function ProverbStep({ lesson }: { lesson: Lesson }) {
           {reveal === 1 && (
             <div className="think-actions">
               <p className="muted">Et selon toi, que veut dire ce proverbe ? Dans quelle situation le dirait-on ?</p>
-              <Button arrow="next" onClick={() => setReveal(2)}>Voir le sens</Button>
+              <Button arrow="next" onClick={() => set({ reveal: 2 })}>Voir le sens</Button>
             </div>
           )}
           {reveal === 2 && (
@@ -117,16 +128,24 @@ function ProverbStep({ lesson }: { lesson: Lesson }) {
 }
 
 export function LessonView({ lesson, go }: { lesson: Lesson; go: Go }) {
-  const { update } = useStore();
+  const { progress, update } = useStore();
+  const [proverb, setProverb] = useState<ProverbState>({ harakat: progress.settings.harakat, attempt: '', reveal: 0 });
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [selected, setSelected] = useState(0);
   const [result, setResult] = useState<QuizResult | null>(null);
+  // Exercices commencés (au moins une réponse) : les quitter remet tout à zéro, donc on prévient.
+  const [started, setStarted] = useState(false);
+  const [leavingTo, setLeavingTo] = useState<number | null>(null);
   const [showFullRule, setShowFullRule] = useState(false);
   const rule = ruleById(lesson.focus.ruleId);
   const token = lesson.tokens[selected];
 
-  const goStep = (i: number) => {
+  const goStep = (i: number, sure = false) => {
+    if (i === step) return;
+    if (step === 4 && started && !result && !sure) return setLeavingTo(i);
+    setLeavingTo(null);
+    setStarted(false);
     setStep(i);
     setMaxStep((m) => Math.max(m, i));
     document.querySelector('.main')?.scrollTo(0, 0);
@@ -157,7 +176,7 @@ export function LessonView({ lesson, go }: { lesson: Lesson; go: Go }) {
       </div>
 
       <FolderTabs items={tabs} active={step} onChange={goStep}>
-        {step === 0 && <ProverbStep lesson={lesson} />}
+        {step === 0 && <ProverbStep lesson={lesson} state={proverb} set={(s) => setProverb((p) => ({ ...p, ...s }))} />}
 
         {step === 1 && (
           <section>
@@ -220,10 +239,10 @@ export function LessonView({ lesson, go }: { lesson: Lesson; go: Go }) {
               <div className="result">
                 <p className="result-score">{result.score}<span>/{result.total}</span></p>
                 <p>{result.score === result.total ? 'Sans faute.' : "Bien joué. Les erreurs font partie de l'apprentissage."}</p>
-                <Button variant="ghost" onClick={() => setResult(null)}>Recommencer les exercices</Button>
+                <Button variant="ghost" onClick={() => { setStarted(false); setResult(null); }}>Recommencer les exercices</Button>
               </div>
             ) : (
-              <Quiz key={lesson.day} exercises={lesson.exercises} onFinish={setResult} />
+              <Quiz key={lesson.day} exercises={lesson.exercises} onAnswer={() => setStarted(true)} onFinish={setResult} />
             )}
           </section>
         )}
@@ -243,6 +262,17 @@ export function LessonView({ lesson, go }: { lesson: Lesson; go: Go }) {
           </section>
         )}
       </FolderTabs>
+
+      {leavingTo !== null && (
+        <ConfirmDialog
+          title="Quitter les exercices ?"
+          body="Si tu consultes la leçon maintenant, tu recommenceras les exercices à la première question."
+          confirm="Quitter"
+          cancel="Continuer"
+          onConfirm={() => goStep(leavingTo, true)}
+          onCancel={() => setLeavingTo(null)}
+        />
+      )}
 
       <div className="lesson-nav">
         <Button variant="ghost" arrow="back" onClick={() => goStep(step - 1)} disabled={step === 0}>Précédent</Button>

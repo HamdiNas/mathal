@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useSwipe } from './useSwipe';
 
 export interface TabItem {
   label: string;
@@ -23,6 +24,12 @@ export function FolderTabs({
   children: ReactNode;
 }) {
   const bar = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const canGo = (dir: 1 | -1) => !!items[active + dir] && !items[active + dir].disabled;
+  useSwipe(page, canGo, (dir) => onChange(active + dir));
+  // Sens d'arrivée de la page, pour l'animer du bon côté (glissement ou appui sur un onglet).
+  const [shown, setShown] = useState({ active, from: '' });
+  if (shown.active !== active) setShown({ active, from: active > shown.active ? 'from-next' : 'from-prev' });
   // Sur petit écran les onglets défilent : on garde l'onglet actif visible.
   useEffect(() => {
     const el = bar.current?.children[active] as HTMLElement | undefined;
@@ -46,7 +53,7 @@ export function FolderTabs({
         ))}
       </div>
       <div className={`folder-panel ${active === 0 ? 'first-active' : ''}`} role="tabpanel">
-        {children}
+        <div key={active} ref={page} className={`folder-page ${shown.from}`}>{children}</div>
       </div>
     </div>
   );

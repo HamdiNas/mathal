@@ -7,17 +7,18 @@ import { LessonView } from './screens/LessonView';
 import { ReviewView } from './screens/ReviewView';
 import { Notebook } from './screens/Notebook';
 import { Settings } from './screens/Settings';
+import { TestView } from './screens/TestView';
 import { IconButton } from './components/Button';
 import { BookIcon, CalendarIcon, Flame, Gear, HomeIcon } from './components/Icons';
 import { isDesktopApp, isStandalone, isTouch } from './platform';
 import { streak } from './domain/progress';
 import { useStore } from './store';
 
-export type View = { name: 'home' } | { name: 'path' } | { name: 'notebook' } | { name: 'settings' } | { name: 'day'; day: number };
+export type View = { name: 'home' } | { name: 'path' } | { name: 'notebook' } | { name: 'settings' } | { name: 'test' } | { name: 'day'; day: number };
 export type Go = (v: View) => void;
 
 const LINKS: { view: View; label: string; Icon: typeof HomeIcon }[] = [
-  { view: { name: 'home' }, label: "Aujourd'hui", Icon: HomeIcon },
+  { view: { name: 'home' }, label: 'Accueil', Icon: HomeIcon },
   { view: { name: 'path' }, label: 'Calendrier', Icon: CalendarIcon },
   { view: { name: 'notebook' }, label: 'Carnet', Icon: BookIcon },
 ];
@@ -46,10 +47,11 @@ export function App() {
   } else if (view.name === 'path') page = <Path go={go} />;
   else if (view.name === 'notebook') page = <Notebook />;
   else if (view.name === 'settings') page = <Settings />;
+  else if (view.name === 'test') page = <TestView go={go} />;
   else page = <Home go={go} />;
 
-  const activeName = view.name === 'day' ? 'home' : view.name;
-  const inSession = view.name === 'day';
+  const activeName = view.name === 'day' || view.name === 'test' ? 'home' : view.name;
+  const inSession = view.name === 'day' || view.name === 'test';
   const shell = ['app', `ar-${progress.settings.arSize}`, isDesktopApp && 'is-desktop', isTouch && 'is-touch', isStandalone && 'is-standalone', inSession && 'in-session']
     .filter(Boolean)
     .join(' ');

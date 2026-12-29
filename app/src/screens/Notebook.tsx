@@ -4,21 +4,50 @@ import { rules } from '../content/rules';
 import { termsSeen } from '../content/terms';
 import { ArabicBlock, Rich } from '../components/Rich';
 import { RuleSections } from '../components/RuleSections';
+import { ListenButton } from '../components/ListenButton';
 import { FolderTabs } from '../components/FolderTabs';
 import { stripHarakat } from '../domain/arabic';
+import type { Lesson } from '../domain/types';
 import { useStore } from '../store';
 
-type Tab = 'mots' | 'regles' | 'lexique';
-const TABS: Tab[] = ['mots', 'regles', 'lexique'];
+type Tab = 'proverbes' | 'mots' | 'regles' | 'lexique';
+const TABS: Tab[] = ['proverbes', 'mots', 'regles', 'lexique'];
+
+/** Un proverbe appris : on cherche le sens de tête avant de l'afficher. */
+function ProverbCard({ lesson, harakat }: { lesson: Lesson; harakat: boolean }) {
+  const [open, setOpen] = useState(false);
+  const p = lesson.proverb;
+  return (
+    <article className="proverb-card">
+      <span className="proverb-day muted">Jour {lesson.day}</span>
+      <ArabicBlock text={p.ar} className="proverb-card-ar" harakat={harakat} />
+      <div className="chips">
+        <ListenButton text={p.ar} />
+        <button type="button" className="chip" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Masquer le sens' : 'Voir le sens'}
+        </button>
+      </div>
+      {open && (
+        <dl className="reveal">
+          <div className="reveal-row"><dt>Traduction littérale</dt><dd>{p.literal}</dd></div>
+          <div className="reveal-row"><dt>Sens</dt><dd>{p.meaning}</dd></div>
+          {p.equivalentFr && <div className="reveal-row"><dt>En français</dt><dd>{p.equivalentFr}</dd></div>}
+          <div className="reveal-row"><dt>Origine</dt><dd><Rich text={p.source} /></dd></div>
+        </dl>
+      )}
+    </article>
+  );
+}
 
 export function Notebook() {
   const { progress } = useStore();
-  const [tab, setTab] = useState<Tab>('mots');
+  const [tab, setTab] = useState<Tab>('proverbes');
   const [q, setQ] = useState('');
   const [openRule, setOpenRule] = useState<string | null>(null);
   const done = useMemo(() => new Set(Object.keys(progress.completed).map(Number)), [progress.completed]);
   const lastDone = Math.max(0, ...done);
 
+  const proverbs = lessons().filter((l) => done.has(l.day));
   const allWords = vocabularyUpTo(done);
   const s = stripHarakat(q.trim().toLowerCase());
   const words = allWords.filter(
@@ -35,6 +64,7 @@ export function Notebook() {
       <h1 className="page-title">Carnet</h1>
       <FolderTabs
         items={[
+          { label: 'Proverbes', count: proverbs.length },
           { label: 'Vocabulaire', count: allWords.length },
           { label: 'Règles', count: seenRules.length },
           { label: 'Lexique', count: terms.length },
@@ -42,6 +72,13 @@ export function Notebook() {
         active={TABS.indexOf(tab)}
         onChange={(i) => setTab(TABS[i])}
       >
+        {tab === 'proverbes' && (
+          <div className="proverb-list">
+            {proverbs.length === 0 && <p className="muted">Les proverbes apparaîtront ici après chaque leçon terminée.</p>}
+            {proverbs.map((l) => <ProverbCard key={l.day} lesson={l} harakat={progress.settings.harakat} />)}
+          </div>
+        )}
+
         {tab === 'mots' && (
           <>
             <input className="search" placeholder="Chercher : français, arabe, racine…" value={q} onChange={(e) => setQ(e.target.value)} />

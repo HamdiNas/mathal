@@ -80,7 +80,16 @@ function TypingBody({
 }
 
 /** Exercices une question à la fois (QCM ou saisie), avec correction expliquée immédiate. */
-export function Quiz({ exercises, onFinish }: { exercises: Exercise[]; onFinish: (r: QuizResult) => void }) {
+export function Quiz({
+  exercises,
+  onFinish,
+  onAnswer,
+}: {
+  exercises: Exercise[];
+  onFinish: (r: QuizResult) => void;
+  /** Appelé à chaque réponse validée. */
+  onAnswer?: (index: number, ok: boolean) => void;
+}) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [typed, setTyped] = useState('');
@@ -92,7 +101,10 @@ export function Quiz({ exercises, onFinish }: { exercises: Exercise[]; onFinish:
   const correct = ex.type === 'qcm' ? picked === ex.answer : typedOk === true;
   const isLast = index === exercises.length - 1;
 
-  const record = (ok: boolean) => !ok && setMissed((m) => [...m, index]);
+  const record = (ok: boolean) => {
+    if (!ok) setMissed((m) => [...m, index]);
+    onAnswer?.(index, ok);
+  };
 
   const next = () => {
     if (isLast) return onFinish({ score: exercises.length - missed.length, total: exercises.length, missed });

@@ -711,3 +711,56 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .backup-msg.ok { color: var(--ok); }
 .backup-msg.ko { color: var(--ko); }
 @media (max-width: 760px) { .backup-text { font-size: 16px; } }
+
+/* ───────── Tourner les pages (glissement entre onglets) ───────── */
+.main { touch-action: pan-y pinch-zoom; }
+.folder-panel.is-swiping { overflow: hidden; -webkit-user-select: none; user-select: none; }
+.folder-page.from-next { animation: page-next 0.28s var(--ease); }
+.folder-page.from-prev { animation: page-prev 0.28s var(--ease); }
+@keyframes page-next { from { opacity: 0; transform: translateX(36px); } }
+@keyframes page-prev { from { opacity: 0; transform: translateX(-36px); } }
+@media (prefers-reduced-motion: reduce) { .folder-page { animation: none !important; } }
+
+/* Confirmation avant de perdre les exercices en cours */
+.confirm {
+  width: min(400px, calc(100vw - 2rem)); padding: 1.4rem 1.4rem 1.1rem; border: 0; border-radius: var(--r-lg);
+  background: var(--panel); color: var(--ink);
+}
+.confirm::backdrop { background: rgba(18, 18, 18, 0.45); }
+.confirm h2 { font-size: 1.15rem; margin: 0 0 0.3rem; }
+.confirm p { color: var(--ink-2); margin: 0; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 1.2rem; }
+
+/* Écouter, et autres petites actions côte à côte */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.listen-help { order: 1; flex-basis: 100%; max-width: 46ch; margin: 0.3rem auto 0; text-align: center; }
+
+/* Carnet : proverbes appris */
+.proverb-list { display: grid; gap: 0.6rem; }
+.proverb-card { background: var(--canvas); border-radius: var(--r-md); padding: 0.9rem 1.2rem 1rem; }
+.proverb-day { font-size: 0.8rem; }
+.proverb-card-ar { font-family: var(--font-ar-display); font-size: calc(1.7rem * var(--ar-scale)); line-height: 1.8; text-align: center; margin-bottom: 0.5rem; }
+.proverb-card .reveal { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); gap: 0.7rem; }
+
+/* Test de vocabulaire */
+.test-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.6rem;
+  background: var(--surface); border-radius: var(--r-md); padding: 0.9rem 1.1rem;
+}
+.test-card h2 { font-size: 1.05rem; margin: 0; }
+.test-card p { margin: 0; }
+.test-card .btn { flex-shrink: 0; }
+.test-card + .stats { margin-top: 0.6rem; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.option {
+  display: flex; flex-direction: column; align-items: flex-start; padding: 0.6rem 0.9rem; border: 0; border-radius: var(--r-sm);
+  background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; text-align: left; line-height: 1.35;
+}
+.option[aria-pressed='true'] { background: var(--ink); color: #fff; box-shadow: none; }
+.option:disabled { opacity: 0.4; cursor: default; }
+.option-count { font-size: 0.8rem; opacity: 0.7; }
+.test-start { justify-content: flex-end; }
+.missed ul.missed-words { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.missed-words li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.missed-words .ar-block { font-size: calc(1.3rem * var(--ar-scale)); flex-shrink: 0; }
+.in-session .review { padding-bottom: calc(1.2rem + var(--sa-bottom)); }

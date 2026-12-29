@@ -20,6 +20,8 @@ export function Home({ go }: { go: Go }) {
   const missed = missedDays(progress, maxDay);
   const doneDays = new Set(Object.keys(progress.completed).map(Number));
   const s = streak(progress);
+  const learned = vocabularyUpTo(doneDays).length;
+  const again = progress.aRevoir.length;
 
   return (
     <div className="page home">
@@ -105,10 +107,22 @@ export function Home({ go }: { go: Go }) {
         </section>
       )}
 
+      {learned > 0 && (
+        <section className="test-card">
+          <div>
+            <h2>Teste tes mots</h2>
+            <p className="muted small">
+              {learned} mots appris{again > 0 && `, dont ${again} à revoir`}
+            </p>
+          </div>
+          <Button arrow="next" onClick={() => go({ name: 'test' })}>Faire un test</Button>
+        </section>
+      )}
+
       <div className="stats">
         <div className="stat"><span className="stat-value">{s}</span><span className="stat-label">{s > 1 ? 'jours de suite' : 'jour de suite'}</span></div>
         <div className="stat"><span className="stat-value">{doneDays.size}<span className="stat-of"> / {Math.min(t, maxDay)}</span></span><span className="stat-label">jours faits</span></div>
-        <div className="stat"><span className="stat-value">{vocabularyUpTo(doneDays).length}</span><span className="stat-label">mots appris</span></div>
+        <div className="stat"><span className="stat-value">{learned}</span><span className="stat-label">mots appris</span></div>
       </div>
     </div>
   );

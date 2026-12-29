@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "check": "tsc --noEmit && node scripts/check-content.ts",
+    "check": "tsc --noEmit && node scripts/check-content.ts && node scripts/check-vocab-test.ts",
     "desktop": "npm run build && electron .",
     "desktop:dev": "electron . --dev",
     "dist": "npm run check && vite build && electron-builder --win nsis",

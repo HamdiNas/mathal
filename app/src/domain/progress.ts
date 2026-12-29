@@ -25,6 +25,8 @@ export interface Progress {
   /** Date du premier lancement : le jour 1 du parcours. */
   startDate: string;
   completed: Record<number, DayResult>;
+  /** Mots ratés aux tests de vocabulaire (identifiants), retirés dès qu'ils sont réussis. */
+  aRevoir: string[];
   settings: Settings;
 }
 
@@ -45,6 +47,7 @@ export const defaultProgress = (): Progress => ({
   version: 1,
   startDate: localDate(),
   completed: {},
+  aRevoir: [],
   settings: { harakat: true, arSize: 'l', unlock: 'quotidien', keyboard: 'app' },
 });
 
@@ -81,6 +84,8 @@ export function importProgress(text: string): Progress | null {
       version: 1,
       startDate: raw.startDate,
       completed,
+      // Absent des sauvegardes plus anciennes.
+      aRevoir: Array.isArray(raw.aRevoir) ? raw.aRevoir.filter((x: unknown) => typeof x === 'string' && /^[\w-]{1,40}$/.test(x)) : [],
       settings: {
         harakat: pick(s.harakat, [true, false], d.settings.harakat),
         arSize: pick<ArSize>(s.arSize, ['m', 'l', 'xl'], d.settings.arSize),
