@@ -12,8 +12,8 @@ export const PERIODS = [
   { days: 0, label: 'Depuis le début' },
 ];
 
-/** Mots de la période, plus ceux ratés lors d'un test précédent (ils reviennent jusqu'à être réussis). */
-export function testPool(learned: VocabEntry[], p: Progress, days: number, today = localDate()): VocabEntry[] {
+/** Éléments de la période, plus ceux ratés lors d'un test précédent (ils reviennent jusqu'à être réussis). */
+export function testPool<T extends { id: string; day: number }>(learned: T[], p: Progress, days: number, today = localDate()): T[] {
   return learned.filter((w) => {
     const r = p.completed[w.day];
     return p.aRevoir.includes(w.id) || (!!r && (!days || daysBetween(r.date, today) < days));
@@ -97,22 +97,28 @@ function choice(w: VocabEntry, toFrench: boolean, learned: VocabEntry[], all: Vo
   };
 }
 
-export interface VocabTest {
-  words: VocabEntry[];
+/** Un test prêt à passer : la question n° i porte sur items[i]. */
+export interface BuiltTest<T> {
+  items: T[];
   exercises: Exercise[];
+}
+
+/** Éléments ratés d'abord, puis tirage au sort. */
+export function pick<T extends { id: string }>(pool: T[], count: number, missed: string[], rnd: () => number): T[] {
+  const again = shuffle(pool.filter((x) => missed.includes(x.id)), rnd);
+  const rest = shuffle(pool.filter((x) => !missed.includes(x.id)), rnd);
+  return [...again, ...rest].slice(0, count);
 }
 
 /** Mots ratés d'abord, puis tirage au sort. Une moitié à écrire, l'autre en choix multiple dans les deux sens. */
 export function buildTest(
   pool: VocabEntry[], count: number, missed: string[], learned: VocabEntry[], all: VocabEntry[], rnd: () => number = Math.random,
-): VocabTest {
-  const again = shuffle(pool.filter((w) => missed.includes(w.id)), rnd);
-  const rest = shuffle(pool.filter((w) => !missed.includes(w.id)), rnd);
-  const words = [...again, ...rest].slice(0, count);
+): BuiltTest<VocabEntry> {
+  const words = pick(pool, count, missed, rnd);
   const toType = new Set(shuffle(words.filter(isTypeable), rnd).slice(0, Math.round(words.length / 2)).map((w) => w.id));
   let n = 0;
   return {
-    words,
+    items: words,
     exercises: words.map((w) => (toType.has(w.id) ? typing(w) : choice(w, n++ % 2 === 0, learned, all, rnd))),
   };
 }

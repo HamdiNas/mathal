@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Exercise, Mcq, Typing } from '../domain/types';
 import { isCorrectAnswer } from '../domain/arabic';
-import { Rich } from './Rich';
+import { ArabicBlock, Rich } from './Rich';
 import { Button } from './Button';
 import { Check, Close } from './Icons';
 import { ArabicInput } from './ArabicKeyboard';
@@ -124,6 +124,7 @@ export function Quiz({
         <span className="quiz-count">{index + 1} / {exercises.length}</span>
       </div>
       <p className="quiz-prompt"><Rich text={ex.prompt} /></p>
+      {ex.promptAr && <ArabicBlock text={ex.promptAr} className="quiz-ar" />}
 
       {ex.type === 'qcm' ? (
         <McqBody key={index} ex={ex} picked={picked} onPick={(i) => { setPicked(i); record(i === ex.answer); }} />

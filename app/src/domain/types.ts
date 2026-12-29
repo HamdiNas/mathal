@@ -65,7 +65,7 @@ export interface Mcq {
   type: 'qcm';
   /** Consigne en français. */
   prompt: string;
-  /** Texte arabe mis en avant au-dessus des choix (facultatif). */
+  /** Texte arabe mis en avant sous la consigne (facultatif). */
   promptAr?: string;
   choices: string[];
   /** Index de la bonne réponse dans `choices`. */
@@ -73,7 +73,7 @@ export interface Mcq {
   /** Explication affichée après la réponse (bonne ou mauvaise). */
   explanation: string;
   /** Catégorie pour les statistiques des bilans. */
-  skill: 'vocabulaire' | 'grammaire' | 'conjugaison';
+  skill: 'vocabulaire' | 'grammaire' | 'conjugaison' | 'proverbe';
   /** Exercice trop facile, mis de côté pour une future version « débutant » : jamais affiché. */
   niveau?: 'debutant';
 }
@@ -82,6 +82,8 @@ export interface Mcq {
 export interface Typing {
   type: 'saisie';
   prompt: string;
+  /** Texte arabe mis en avant sous la consigne (facultatif). */
+  promptAr?: string;
   /** Réponses acceptées, entièrement vocalisées. */
   answers: string[];
   /**
@@ -92,7 +94,7 @@ export interface Typing {
   /** Indice facultatif, affiché à la demande. */
   hint?: string;
   explanation: string;
-  skill: 'vocabulaire' | 'grammaire' | 'conjugaison';
+  skill: 'vocabulaire' | 'grammaire' | 'conjugaison' | 'proverbe';
   /** Exercice trop facile, mis de côté pour une future version « débutant » : jamais affiché. */
   niveau?: 'debutant';
 }

@@ -744,13 +744,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 /* Test de vocabulaire */
 .test-card {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.6rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   background: var(--surface); border-radius: var(--r-md); padding: 0.9rem 1.1rem;
 }
 .test-card h2 { font-size: 1.05rem; margin: 0; }
 .test-card p { margin: 0; }
 .test-card .btn { flex-shrink: 0; }
-.test-card + .stats { margin-top: 0.6rem; }
+.test-cards { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
+.test-cards + .stats { margin-top: 0.6rem; }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
 .option {
   display: flex; flex-direction: column; align-items: flex-start; padding: 0.6rem 0.9rem; border: 0; border-radius: var(--r-sm);
@@ -764,3 +765,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .missed-words li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
 .missed-words .ar-block { font-size: calc(1.3rem * var(--ar-scale)); flex-shrink: 0; }
 .in-session .review { padding-bottom: calc(1.2rem + var(--sa-bottom)); }
+
+/* Test sur les proverbes */
+.quiz-ar { font-family: var(--font-ar-display); font-size: calc(1.9rem * var(--ar-scale)); line-height: 1.8; text-align: center; margin: 0 0 1.1rem; }
+.missed ul.missed-proverbs { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.missed-proverbs li { margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.missed-proverbs .ar-block { font-size: calc(1.4rem * var(--ar-scale)); line-height: 1.7; }

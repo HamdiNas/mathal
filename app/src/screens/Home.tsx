@@ -1,4 +1,5 @@
-import { allDays, dayByNumber, vocabularyUpTo } from '../content';
+import { allDays, dayByNumber, lessons, vocabularyUpTo } from '../content';
+import { isProverbId } from '../domain/proverbTest';
 import { ArabicBlock } from '../components/Rich';
 import { Button } from '../components/Button';
 import { dateOfDay, missedDays, streak, todayDay } from '../domain/progress';
@@ -21,7 +22,14 @@ export function Home({ go }: { go: Go }) {
   const doneDays = new Set(Object.keys(progress.completed).map(Number));
   const s = streak(progress);
   const learned = vocabularyUpTo(doneDays).length;
-  const again = progress.aRevoir.length;
+  const tests = [
+    { kind: 'mots', title: 'Teste tes mots', n: learned, unit: 'mot', again: progress.aRevoir.filter((id) => !isProverbId(id)).length },
+    {
+      kind: 'proverbes', title: 'Teste tes proverbes', unit: 'proverbe',
+      n: lessons().filter((l) => doneDays.has(l.day)).length,
+      again: progress.aRevoir.filter(isProverbId).length,
+    },
+  ] as const;
 
   return (
     <div className="page home">
@@ -108,14 +116,18 @@ export function Home({ go }: { go: Go }) {
       )}
 
       {learned > 0 && (
-        <section className="test-card">
-          <div>
-            <h2>Teste tes mots</h2>
-            <p className="muted small">
-              {learned} mots appris{again > 0 && `, dont ${again} à revoir`}
-            </p>
-          </div>
-          <Button arrow="next" onClick={() => go({ name: 'test' })}>Faire un test</Button>
+        <section className="test-cards">
+          {tests.map((x) => (
+            <div key={x.kind} className="test-card">
+              <div>
+                <h2>{x.title}</h2>
+                <p className="muted small">
+                  {x.n} {x.unit}{x.n > 1 && 's'} appris{x.again > 0 && `, dont ${x.again} à revoir`}
+                </p>
+              </div>
+              <Button arrow="next" aria-label={`${x.title} : commencer`} onClick={() => go({ name: 'test', kind: x.kind })}>Tester</Button>
+            </div>
+          ))}
         </section>
       )}
 
